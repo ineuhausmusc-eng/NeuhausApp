@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Candidate only. Merge these <url> entries into the site's existing sitemap, or reference this file from it,
+     after the pages are live. Do not overwrite the root sitemap.xml or robots.txt. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://neuhausapps.com/swiftshift/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://neuhausapps.com/swiftshift/guides/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://neuhausapps.com/swiftshift/guides/compare-hourly-and-salary-job-offers/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://neuhausapps.com/swiftshift/guides/is-a-higher-paying-job-worth-a-longer-commute/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+</urlset>
