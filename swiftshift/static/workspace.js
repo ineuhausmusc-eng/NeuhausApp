@@ -22,6 +22,7 @@
     control.setAttribute('aria-label', paused ? 'Play background motion' : 'Pause background motion');
     control.textContent = control.getAttribute('aria-label');
     control.dataset.paused = String(Boolean(paused));
+    document.dispatchEvent(new CustomEvent('swiftshift:background-motion', {detail: !paused}));
     if (paused || document.hidden) {
       player.pause();
       return;

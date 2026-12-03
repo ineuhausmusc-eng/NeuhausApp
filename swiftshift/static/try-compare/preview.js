@@ -1,3 +1,4 @@
+import { nextPortraitPair } from './portraits.js';
 import { computeOffer } from './calculations.js';
 import { RibbonRenderer } from './electric.js';
 import { WaveDynamics } from './wave-dynamics.js';
@@ -8,7 +9,41 @@ const stage = demo.querySelector('.ss-stage');
 const replay = demo.querySelector('.ss-replay');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const base = '/swiftshift/static/try-compare/';
-const portraits = '/swiftshift/static/workspace/';
+const pair = nextPortraitPair();
+const film = demo.querySelector('.ss-workspace-film');
+const light = demo.querySelector('.ss-listening-light');
+const lightContext = light.getContext('2d');
+const lightAtlas = new Image();
+let visible = false;
+let motionEnabled = document.querySelector('.ink-control')?.dataset.paused !== 'true';
+let lastLightFrame = -1;
+function syncMotion() {
+  const active = visible && motionEnabled && !reduced.matches && !document.hidden && !navigator.connection?.saveData;
+  demo.classList.toggle('ss-still', !active);
+  if (active && screen !== 'intro') {
+    if (!film.hasAttribute('src')) film.src = '/swiftshift/static/workspace/ink.mp4';
+    film.play().catch(()=>{ /* The workspace poster stays visible if playback is blocked. */ });
+  } else film.pause();
+}
+document.addEventListener('swiftshift:background-motion', event=>{
+  motionEnabled = event.detail;
+  syncMotion();
+});
+document.addEventListener('visibilitychange', syncMotion);
+reduced.addEventListener('change', syncMotion);
+new IntersectionObserver(([entry])=>{
+  visible = entry.isIntersecting;
+  syncMotion();
+}).observe(demo);
+function renderLight(seconds, still) {
+  if (!lightContext || !lightAtlas.naturalWidth) return;
+  // The app's listening-edge atlas starts with an entrance, then loops frames 292–447.
+  const elapsed = Math.floor(Math.max(0, seconds) * 60);
+  const frame = still ? 292 : elapsed < 448 ? elapsed : 292 + (elapsed - 448) % 156;
+  if (lastLightFrame === frame) return;
+  lightContext.drawImage(lightAtlas, (frame % 22) * 78, Math.floor(frame / 22) * 169, 78, 169, 0, 0, 78, 169);
+  lastLightFrame = frame;
+}
 const money = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', maximumFractionDigits:0});
 const hourly = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
 const common = { hoursPerWeek:40, shiftsPerWeek:5, paidWeeksPerYear:52, ptoHoursPerYear:80 };
@@ -26,7 +61,10 @@ const clips = [
   [0, 'Compare'], [.34, '$32 an hour'], [1.88, 'from home'], [2.54, 'with $70,000 a year,'],
   [4.10, 'three office days,'], [5.15, 'and $12 a day'], [6.68, 'for parking.']
 ];
+let cleanupWords;
 function stopIntro() {
+  cleanupWords?.();
+  cleanupWords = undefined;
   introRun++;
   cancelAnimationFrame(introFrame);
   audio.pause();
@@ -36,6 +74,8 @@ function stopIntro() {
 function show(kind, contents, focus = true) {
   stopIntro();
   screen = kind;
+  light.hidden = kind !== 'intro';
+  syncMotion();
   stage.innerHTML = '<div class="ss-panel ss-' + kind + '">' + contents + '</div>';
   replay.hidden = kind !== 'home' && kind !== 'results';
   if (focus) {
@@ -45,22 +85,40 @@ function show(kind, contents, focus = true) {
   }
 }
 function home(focus = true) {
+  const cards = pair.map(({file, accent, shade}, i)=>
+    `<figure style="--accent:${accent};--shade:${shade}"><img src="${base}portraits/${file}.webp" width="450" height="675" alt=""><figcaption>${jobNames[i]}</figcaption></figure>`
+  ).join('');
   show('home', `<h2 class="ss-home-title">Compare two jobs</h2>
-    <div class="ss-sides"><b>Side</b><small>by</small><b>Side</b></div>
-    <div class="ss-portraits">
-      <figure><img src="${portraits}a01-architect.webp" alt=""><figcaption>First job</figcaption></figure>
-      <figure><img src="${portraits}a09-civil-engineer.webp" alt=""><figcaption>Second job</figcaption></figure>
-    </div><button class="ss-primary" data-action="start">Start comparison &nbsp; →</button>
+    <div class="ss-sides"><b style="--accent:${pair[0].accent}">Side</b><small>by</small><b style="--accent:${pair[1].accent}">Side</b></div>
+    <div class="ss-portraits">${cards}</div><button class="ss-primary" data-action="start">Start comparison &nbsp; →</button>
     <button class="ss-plain" data-action="results">${editing ? 'See your results' : 'See example results'}</button>`,focus);
 }
 function intro(spoken = false) {
+  if (!lightAtlas.src) lightAtlas.src = base + 'dictation-edge.webp';
+  const cues = clips.flatMap(([start, phrase], index)=>{
+    const words = phrase.split(' ');
+    const end = clips[index+1]?.[0] ?? 7.32;
+    return words.map((text,i)=>({text, time:start+(end-start)*i/words.length}));
+  });
   show('intro', `<span class="ss-kicker">AI Compare+ · Dictation example</span>
     <h2>Speak your two offers</h2>
+    <p class="ss-quote" aria-label="${clips.map(c=>c[1]).join(' ')}">${cues.map(c=>'<span class="ss-word" aria-hidden="true"><i>'+c.text+'</i></span>').join(' ')}</p>
     <canvas aria-hidden="true"></canvas>
-    <p class="ss-quote" aria-label="${clips.map(c=>c[1]).join(' ')}">${clips.map(c=>'<span aria-hidden="true">'+c[1]+' </span>').join('')}</p>
     <div class="ss-intro-actions"><button class="ss-plain" data-action="listen">Hear example</button>
     <button class="ss-plain" data-action="skip">Skip to Compare →</button></div>`,spoken);
-  const parts = [...stage.querySelectorAll('.ss-quote span')];
+  lastLightFrame = -1;
+  const quote = stage.querySelector('.ss-quote');
+  const parts = [...quote.children];
+  // Sample one continuous color gradient across the transcript, including line wraps.
+  function alignWords() {
+    quote.style.setProperty('--line-width', quote.clientWidth+'px');
+    parts.forEach(word=>word.style.setProperty('--ink-x', -word.offsetLeft+'px'));
+  }
+  const wordLayout = new ResizeObserver(alignWords);
+  wordLayout.observe(quote);
+  alignWords();
+  document.fonts.ready.then(()=>{ if (quote.isConnected) alignWords(); });
+  cleanupWords = ()=>wordLayout.disconnect();
   const listen = stage.querySelector('[data-action="listen"]');
   const session = introRun;
   const canvas = stage.querySelector('canvas');
@@ -85,8 +143,12 @@ function intro(spoken = false) {
     const level = levels[Math.floor(t/.08)] || 0;
     dynamics.update({level}, Math.max(0,t-previousTime));
     previousTime = t;
-    wave?.render(dynamics,reduced.matches);
-    parts.forEach((el,i)=>el.classList.toggle('spoken', t >= clips[i][0]));
+    const still = demo.classList.contains('ss-still');
+    if (visible && !document.hidden) {
+      renderLight(t, still);
+      wave?.render(dynamics, still);
+    }
+    parts.forEach((word,i)=>word.classList.toggle('spoken', reduced.matches || t >= cues[i].time));
     if (playing && audio.ended) { playing = false; introStart = now - audio.duration*1000; }
     if (t >= 8.25) {
       const focused = stage.contains(document.activeElement);

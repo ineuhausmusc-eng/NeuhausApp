@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/swiftshift/static/icons/swiftshift-app-icon-180.png">
 <link rel="stylesheet" href="/swiftshift/static/site.css?v=ink2">
   <link rel="stylesheet" href="/swiftshift/static/workspace.css?v=publisher2">
-  <script defer src="/swiftshift/static/workspace.js?v=ink2"></script>
+  <script defer src="/swiftshift/static/workspace.js?v=prism"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SwiftShift Job Compare">
 <meta property="og:locale" content="en_US">
@@ -67,8 +67,8 @@
  }
 }</script>
 
-<link rel="stylesheet" href="/swiftshift/static/try-compare/preview.css">
-<script type="module" src="/swiftshift/static/try-compare/preview.js"></script>
+<link rel="stylesheet" href="/swiftshift/static/try-compare/preview.css?v=prism">
+<script type="module" src="/swiftshift/static/try-compare/preview.js?v=prism"></script>
 </head>
 <body>
 <div class="workspace-ink" aria-hidden="true"></div>
@@ -101,6 +101,8 @@
     <section id="compare-preview" class="ss-demo" aria-label="Interactive SwiftShift app preview">
       <div class="ss-device">
         <div class="ss-glass">
+          <video class="ss-workspace-film" muted playsinline loop preload="none" aria-hidden="true" poster="/swiftshift/static/workspace/ink.webp"></video>
+          <canvas class="ss-listening-light" width="78" height="169" aria-hidden="true" hidden></canvas>
           <img class="ss-logo" src="/swiftshift/static/icons/swiftshift-wordmark-480.webp" width="480" height="135" alt="SwiftShift">
           <div class="ss-stage"></div>
           <div class="ss-dock" role="group" aria-label="App tabs">
