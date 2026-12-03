@@ -7,13 +7,15 @@
 <meta name="description" content="Compare job offers on iPhone. Weigh pay, hours, time off and commuting, save comparisons in History and share results as a PDF. Free on the App Store.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://neuhausapps.com/swiftshift/">
-<meta name="theme-color" content="#0e0a18">
+<meta name="theme-color" content="#101525">
 <meta name="color-scheme" content="dark">
 <meta name="apple-itunes-app" content="app-id=6796545269">
 <link rel="icon" href="/swiftshift/static/icons/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/swiftshift/static/icons/swiftshift-app-icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/swiftshift/static/icons/swiftshift-app-icon-180.png">
-<link rel="stylesheet" href="/swiftshift/static/site.css">
+<link rel="stylesheet" href="/swiftshift/static/site.css?v=ink2">
+  <link rel="stylesheet" href="/swiftshift/static/workspace.css?v=ink2">
+  <script defer src="/swiftshift/static/workspace.js?v=ink2"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SwiftShift Job Compare">
 <meta property="og:locale" content="en_US">
@@ -67,6 +69,7 @@
 
 </head>
 <body>
+<div class="workspace-ink" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
@@ -84,28 +87,35 @@
     <div class="hero-copy">
       <div class="app-id">
         <img class="app-icon" src="/swiftshift/static/icons/swiftshift-app-icon-192.png" srcset="/swiftshift/static/icons/swiftshift-app-icon-192.png 192w, /swiftshift/static/icons/swiftshift-app-icon-512.png 512w" sizes="64px" width="192" height="192" alt="SwiftShift app icon">
-        <p class="eyebrow">SwiftShift Job Compare</p>
+        <p class="eyebrow">SwiftShift Job Compare<span class="platform-note">Free for iPhone</span></p>
       </div>
       <h1 id="hero-title">Compare two job offers <span>side by side</span></h1>
-      <p class="lede">Compare pay, hours, time off, and commuting before you choose. Use two offers or put a new offer next to your current job.</p>
+      <p class="lede">See which job pays more after you count paid time off, parking, and the hours spent commuting.</p>
       <div class="cta-row">
-        <a class="store-btn" href="https://apps.apple.com/us/app/swiftshift-job-compare/id6796545269" data-app-store="hero"><small>Download on the</small> <strong>App Store</strong></a>
+        <a class="download-badge" href="https://apps.apple.com/us/app/swiftshift-job-compare/id6796545269" data-app-store="hero"><img src="/assets/img/app-store-badge.svg" width="120" height="40" alt="Download on the App Store"></a>
         <a class="text-link" href="#guides">Free worksheet and calculator <span aria-hidden="true">↓</span></a>
       </div>
-      <p class="muted small hero-note">Free for iPhone</p>
     </div>
-    <figure class="hero-shot">
-      <div class="hero-stage">
-        <img class="hero-backdrop" src="/swiftshift/static/editorial/offer-desk-560.webp"
-          srcset="/swiftshift/static/editorial/offer-desk-560.webp 560w, /swiftshift/static/editorial/offer-desk-1120.webp 1120w"
-          sizes="(max-width: 760px) calc(100vw - 40px), 520px" width="1120" height="747" alt="" decoding="async">
-        <picture>
-          <source type="image/webp" srcset="/swiftshift/static/live/app-store-1.1.1/which-offer-pays-more-360.webp 360w, /swiftshift/static/live/app-store-1.1.1/which-offer-pays-more-720.webp 720w" sizes="(max-width: 560px) 176px, 218px">
-          <img src="/swiftshift/static/live/app-store-1.1.1/which-offer-pays-more-720.jpg" width="720" height="1564" fetchpriority="high" alt="SwiftShift App Store screenshot showing a side-by-side comparison report, with Northline Medical ahead by $10,613 per year in this example.">
-        </picture>
-      </div>
-      <figcaption>Comparison report from the SwiftShift iPhone app.</figcaption>
-    </figure>
+    <section class="offer-preview" aria-labelledby="offer-preview-title">
+      <h2 id="offer-preview-title">Two offers, one decision</h2>
+      <fieldset>
+        <legend>Compare example offers by</legend>
+        <input type="radio" name="metric" id="annual" checked><label for="annual">Annual value</label>
+        <input type="radio" name="metric" id="hourly"><label for="hourly">Value per hour</label>
+        <div class="offer-pair">
+          <div class="offer-card remote">
+            <img src="/swiftshift/static/workspace/a01-architect.webp" width="520" height="388" alt="">
+            <div><h3>Remote offer</h3><p>$32 per hour</p><strong class="annual-value">$60,800</strong><strong class="hourly-value">$32.00</strong></div>
+          </div>
+          <div class="offer-card hybrid">
+            <img src="/swiftshift/static/workspace/a09-civil-engineer.webp" width="520" height="388" alt="">
+            <div><h3>Hybrid offer</h3><p>$65,000 salary</p><strong class="annual-value">$63,272</strong><strong class="hourly-value">$31.20</strong></div>
+          </div>
+        </div>
+        <p class="offer-verdict"><span class="annual-value">Hybrid pays <strong>$2,472 more a year</strong> after parking.</span><span class="hourly-value">Remote earns <strong>$0.80 more per hour</strong> once commuting counts.</span></p>
+      </fieldset>
+      <a class="preview-assumptions" href="/swiftshift/guides/job-offer-comparison-tools/#worked-example">See the before-tax calculation <span aria-hidden="true">→</span></a>
+    </section>
   </div>
 </section>
 
@@ -139,6 +149,20 @@
         <span class="more">Read the guide</span>
       </a>
     </div>
+    <section class="app-directory" id="compare-apps" aria-labelledby="directory-title">
+      <div class="directory-heading">
+        <h3 id="directory-title">Which app fits your decision?</h3>
+        <p>Choose an app to see its strengths, price, and store rating.</p>
+        <a class="text-link" href="/swiftshift/guides/job-offer-comparison-apps/#compare">Compare all five apps <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="profile-menu">
+          <li><a href="/swiftshift/guides/job-offer-comparison-apps/#offerrundown"><img src="/swiftshift/static/store-icons/offerrundown-96.webp" alt="" width="44" height="44"><span><strong>OfferRundown</strong><small>Pay and commute costs</small></span><span class="profile-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="/swiftshift/guides/job-offer-comparison-apps/#offer-vs-stay"><img src="/swiftshift/static/store-icons/offer-vs-stay-96.webp" alt="" width="44" height="44"><span><strong>Offer vs Stay</strong><small>Switching jobs or staying put</small></span><span class="profile-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="/swiftshift/guides/job-offer-comparison-apps/#comparison-board"><img src="/swiftshift/static/store-icons/job-offer-compare-board-96.webp" alt="" width="44" height="44"><span><strong>Job Offer Compare Board</strong><small>Ranking several offers</small></span><span class="profile-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="/swiftshift/guides/job-offer-comparison-apps/#wage-calc"><img src="/swiftshift/static/store-icons/wage-calc-96.webp" alt="" width="44" height="44"><span><strong>Salary Calculator / Wage Calc</strong><small>Hourly and take-home pay</small></span><span class="profile-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="/swiftshift/guides/job-offer-comparison-apps/#offer-boss"><img src="/swiftshift/static/store-icons/offer-boss-96.webp" alt="" width="44" height="44"><span><strong>Offer Boss</strong><small>Planning a counteroffer</small></span><span class="profile-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+    </section>
     <p class="routes-more"><a class="text-link" href="/swiftshift/guides/">All job offer guides <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
@@ -309,7 +333,7 @@
     <img class="app-icon" src="/swiftshift/static/icons/swiftshift-app-icon-192.png" srcset="/swiftshift/static/icons/swiftshift-app-icon-192.png 192w, /swiftshift/static/icons/swiftshift-app-icon-512.png 512w" sizes="72px" width="192" height="192" loading="lazy" decoding="async" alt="">
     <h2 id="final-title">Have two offers on the table?</h2>
     <p class="lede">Compare them side by side on your iPhone before you decide.</p>
-    <a class="store-btn" href="https://apps.apple.com/us/app/swiftshift-job-compare/id6796545269" data-app-store="home_download"><small>Download on the</small> <strong>App Store</strong></a>
+    <a class="download-badge" href="https://apps.apple.com/us/app/swiftshift-job-compare/id6796545269" data-app-store="home_download"><img src="/assets/img/app-store-badge.svg" width="120" height="40" alt="Download on the App Store"></a>
     <p class="muted small">Free for iPhone.</p>
   </div>
 </section>
