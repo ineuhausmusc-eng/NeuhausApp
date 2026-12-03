@@ -359,3 +359,16 @@
 .app-glance-row .app-learn { background: #332637; color: white; border-color: #332637; }
 .app-glance-row .app-learn:hover { background: #4a354f; }
 .app-glance-row .app-learn:focus-visible { outline-color: #375891; }
+
+.app-glance-row.publisher-row { --surface: #e6f3ef; --surface-2: #edf8f5; box-shadow: inset 3px 0 #397a70; }
+.pick-label {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: #20564e;
+  color: white;
+  font-size: .76rem;
+  line-height: 1.45;
+  font-weight: 750;
+}
