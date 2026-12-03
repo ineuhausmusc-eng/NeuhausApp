@@ -80,12 +80,12 @@ p{margin:0 0 1em}
 .nav .nav-cta{color:var(--text-strong);border:1.5px solid transparent;background:linear-gradient(var(--bg-deep),var(--bg-deep)) padding-box,var(--pair-grad) border-box;padding:9px 18px;margin-left:4px}
 .nav .nav-cta:hover{background:linear-gradient(var(--surface-2),var(--surface-2)) padding-box,var(--pair-grad) border-box;color:var(--text-strong)}
 
-/* App Store button (text button; swap for Apple's official badge if preferred) */
-.store-btn{display:inline-flex;flex-direction:column;justify-content:center;background:#fff;color:#0a0712;text-decoration:none;border-radius:14px;padding:9px 22px;min-height:56px;line-height:1.15;text-align:left;box-shadow:0 8px 28px -10px rgba(208,170,232,.55)}
-.store-btn small{font-size:.75rem;font-weight:500}
-.store-btn strong{font-size:1.35rem;font-weight:700;letter-spacing:-.01em}
-.store-btn:hover{background:#f1e7fa;color:#0a0712}
-.store-btn:focus-visible{outline-offset:4px;border-radius:14px}
+/* Store artwork retains the publisher's original aspect ratio and clear space. */
+.download-badge { display: inline-flex; align-items: center; justify-content: center; padding: 12px; vertical-align: middle; }
+.download-badge img { width: auto; height: 46px; }
+.download-badge.badge-play { padding: 0; }
+.download-badge.badge-play img { height: 70px; }
+
 .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
 .text-link{font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:6px}
 .text-link:hover{text-decoration:underline}
@@ -118,42 +118,25 @@ p{margin:0 0 1em}
   text-shadow: none;
   text-wrap: balance;
 }
-.hero h1 span { color: var(--lav-text); }
+.hero h1 span, .app-comparison-headline h1 span {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--lav-text);
+  letter-spacing: -.055em;
+}
+.platform-note { display: block; color: var(--text-2); font: 500 .83rem/1.5 var(--font); text-transform: none; letter-spacing: 0; }
+.hero .cta-row { gap: 2px 12px; }
+@media (min-width: 761px) { .hero .cta-row { margin-left: -12px; } }
+
 .hero-copy .lede { max-width: 36ch; margin-bottom: 24px; }
 .hero-note { margin: 12px 0 0; }
 .app-id { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; }
 .app-id .eyebrow { margin: 0; }
 .app-icon { width: 64px; height: 64px; border-radius: 15px; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 10px 30px -8px rgba(124,77,214,.6); }
 .app-id .app-icon { width: 46px; height: 46px; border-radius: 12px; }
-.hero-shot { margin: 0; min-width: 0; }
-.hero-stage {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  padding: clamp(20px, 3vw, 40px);
-  border: 1px solid #4e3d51;
-  border-radius: 32px;
-  background: #211926;
-  box-shadow: 0 22px 65px -35px #000;
-}
-.hero-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 39% center; }
-.hero-stage::after { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(110deg, transparent 22%, #110b1880); pointer-events: none; }
-.hero-stage picture {
-  position: relative;
-  z-index: 2;
-  display: block;
-  width: min(218px, 65%);
-  padding: 5px;
-  border: 1px solid #776477;
-  border-radius: 23px;
-  background: #15101b;
-  box-shadow: 0 16px 42px #080710a8;
-}
-.hero-stage picture img { width: 100%; border-radius: 17px; }
 figcaption { font-size: .9rem; color: var(--text-3); }
-.hero-shot figcaption { margin: 10px auto 0; text-align: center; }
 
 /* Cards */
 .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
@@ -278,10 +261,10 @@ tbody th{font-weight:600;color:var(--text)}
 }
 @media (prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
-  .nav a,.store-btn,.guide-card,.analytics-actions button{transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+  .nav a,.guide-card,.analytics-actions button{transition:background-color .15s ease,border-color .15s ease,color .15s ease}
 }
 @media (forced-colors:active){
-  .offer-badge,.store-btn,.nav .nav-cta{border:1px solid CanvasText}
+  .offer-badge,.download-badge,.nav .nav-cta{border:1px solid CanvasText}
   .answer{border-color:CanvasText}
 }
 
@@ -437,7 +420,6 @@ tbody th{font-weight:600;color:var(--text)}
   .guide-card{padding:20px}
   .guide-card h3{font-size:1.2rem}
   .method{padding:18px}
-  .store-btn{min-height:58px;padding:9px 26px}
 }
 @media (max-width:360px){
   h1{font-size:1.95rem}
@@ -589,12 +571,11 @@ tbody th{font-weight:600;color:var(--text)}
 @media (max-width: 760px) {
   .hero { padding: 32px 0 44px; }
   .hero .wrap { grid-template-columns: 1fr; justify-items: center; gap: 30px; text-align: center; }
-  .hero-copy, .hero-shot { width: 100%; max-width: 520px; }
-  .hero-copy .lede { margin-inline: auto; text-align: left; }
+  .hero-copy, .offer-preview { width: 100%; max-width: 520px; }
+  .hero-copy .lede { margin-inline: auto; text-align: center; text-wrap: pretty; }
   .hero h1 { max-width: 14ch; margin-inline: auto; }
   .app-id { justify-content: center; margin-bottom: 15px; }
   .cta-row { justify-content: center; }
-  .hero-stage { border-radius: 23px; }
   .comparison-layout, .steps { grid-template-columns: minmax(0, 1fr); }
   .steps { gap: 24px; }
 }
@@ -604,7 +585,6 @@ tbody th{font-weight:600;color:var(--text)}
 @media (max-width: 560px) {
   .routes .grid { grid-template-columns: 1fr; }
   .hero h1 { font-size: clamp(2.38rem, 9.2vw, 3.2rem); }
-  .hero-stage picture { width: min(176px, 66%); }
   .hero-copy .lede { font-size: 1.1rem; margin-bottom: 18px; }
   .step-visual { padding: 14px; }
   .commute-guide-photo img { aspect-ratio: 1.75; }
