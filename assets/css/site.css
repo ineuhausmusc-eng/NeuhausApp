@@ -189,6 +189,14 @@ button, input { font: inherit; color: inherit; }
   .nh-brand__word { font-size: 32px; }
 }
 
+/* Use the normal compact header geometry before the deferred menu script runs. */
+@media (max-width: 47.99rem) and (scripting: enabled) {
+  .no-js .nh-header__inner { grid-template-columns: 1fr auto; height: var(--nh-header-h); padding-block: 0; }
+  .no-js .nh-header__mobile { display: flex; }
+  .no-js .nh-menu-btn { visibility: hidden; }
+  .no-js .nh-nav { display: none; }
+}
+
 /* ---------- Hero ---------------------------------------------------------- */
 /* The family portrait and antique patina icons. */
 .nh-hero {
@@ -274,7 +282,6 @@ button, input { font: inherit; color: inherit; }
 }
 .nh-portrait:not([data-platform="both"]) .nh-portrait__wordmark { opacity: .4; filter: blur(2px); }
 .nh-hero__fallback { display: flex; justify-content: center; gap: 24px; padding: 12px; }
-.nh-portrait.is-interactive + .nh-hero__fallback { display: none; }
 @media (max-width: 47.99rem) {
   .nh-portrait { aspect-ratio: 1.43; }
   .nh-portrait__pair { height: calc(100% - 7cqw); object-fit: cover; }

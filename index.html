@@ -19,10 +19,10 @@
   <link rel="preload" href="assets/fonts/dorsa-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261127-ivory-chocolate">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261203-mobile">
   <script src="assets/js/apps-data.js?v=20261127-collection" defer></script>
   <script src="assets/js/main.js?v=20261127-collection" defer></script>
-  <script src="assets/js/hero.js?v=20261108-antique-hero" defer></script>
+  <script src="assets/js/hero.js?v=20261203-mobile" defer></script>
 </head>
 <body>
 <a class="nh-skip" href="#main">Skip to content</a>
@@ -65,10 +65,13 @@
     <div class="nh-hero__frame">
       <div class="nh-portrait" data-hero data-platform="both">
         <div class="nh-portrait__wordmark" aria-hidden="true">NEUHAUS</div>
-        <img class="nh-portrait__pair" src="assets/img/hero/ivory-chocolate-pair.webp"
-          srcset="assets/img/hero/ivory-chocolate-pair-944.webp 944w, assets/img/hero/ivory-chocolate-pair.webp 1877w"
-          sizes="(max-width: 47.99rem) 145vw, (max-width: 85rem) 100vw, 1280px"
-          width="1877" height="838" fetchpriority="high" alt="Ian in an ivory stand-collar jacket beside his father in a chocolate stand-collar jacket">
+        <picture>
+          <source media="(max-width: 30rem)" srcset="assets/img/hero/ivory-chocolate-pair-944.webp">
+          <img class="nh-portrait__pair" src="assets/img/hero/ivory-chocolate-pair.webp"
+            srcset="assets/img/hero/ivory-chocolate-pair-944.webp 944w, assets/img/hero/ivory-chocolate-pair.webp 1877w"
+            sizes="(max-width: 47.99rem) 145vw, (max-width: 85rem) 100vw, 1280px"
+            width="1877" height="838" fetchpriority="high" alt="Ian in an ivory stand-collar jacket beside his father in a chocolate stand-collar jacket">
+        </picture>
         <div class="nh-portrait__shade" aria-hidden="true"></div>
         <button class="nh-portrait__trigger nh-portrait__trigger--ian" type="button" data-hero-trigger="ios" aria-label="Ian: reveal iPhone apps" aria-controls="hero-iphone" aria-expanded="false" hidden></button>
         <a class="nh-portrait__link nh-portrait__link--apple" id="hero-iphone" data-hero-link="ios" href="#apps" hidden>
@@ -81,7 +84,9 @@
           <span>Android apps <span aria-hidden="true">↗</span></span>
         </a>
       </div>
-      <nav class="nh-hero__fallback" aria-label="App platforms"><a href="#apps">iPhone apps</a><a href="#app-prayer">Android apps</a></nav>
+      <noscript>
+        <nav class="nh-hero__fallback" aria-label="App platforms"><a href="#apps">iPhone apps</a><a href="#app-prayer">Android apps</a></nav>
+      </noscript>
       <h1 class="nh-hero__title nh-display" id="hero-title"><span>Apps worth</span> <span>opening.</span></h1>
 
       <div class="nh-hero__content">
@@ -143,6 +148,7 @@
               </a>
             </div>
             <div class="nh-card__legal">
+              <a href="/swiftshift/guides/job-offer-comparison-tools/">Compare two job offers</a>
               <a href="/swiftshift/support/#privacy">Privacy Policy</a>
               <a href="/swiftshift/terms/">Terms of Use</a>
             </div>
@@ -178,7 +184,7 @@
               <img class="nh-card__icon" src="/assets/img/apps/prayer-matters-icon.png" width="64" height="64" alt="Prayer Matters app icon">
               <p class="nh-card__kind">Prayer &amp; Scripture</p>
             </div>
-            <h3 class="nh-card__title" id="card-prayer"><a data-store="apple" href="https://apps.apple.com/us/app/prayer-matters-bible-journal/id6798304453">Prayer Matters</a></h3>
+            <h3 class="nh-card__title" id="card-prayer"><a href="/prayer-matters/">Prayer Matters</a></h3>
             <p class="nh-card__desc">Guided prayer, Scripture, and a private journal for daily reflection.</p>
             <div class="nh-card__actions">
               <a class="nh-badge" data-store="apple" href="https://apps.apple.com/us/app/prayer-matters-bible-journal/id6798304453" aria-label="Download Prayer Matters on the App Store">
@@ -189,7 +195,7 @@
               </a>
             </div>
             <div class="nh-card__legal">
-              <a href="/prayer-matters/">App details and guides</a>
+              <a href="/prayer-matters/guides/how-to-start-a-prayer-journal/">Start a prayer journal</a>
               <a href="/privacy.html">Privacy Policy</a>
               <a href="/terms.html">Terms of Use</a>
             </div>
@@ -382,7 +388,7 @@
           <ul>
             <li><a href="/swiftshift/">SwiftShift Job Compare</a></li>
             <li><a data-store="apple" data-app-link="orderless" href="https://apps.apple.com/us/app/orderless-takeout-tracker/id6808019506">OrderLess</a></li>
-            <li><a data-store="apple" data-app-link="prayer" href="https://apps.apple.com/us/app/prayer-matters-bible-journal/id6798304453">Prayer Matters</a></li>
+            <li><a href="/prayer-matters/">Prayer Matters</a></li>
           </ul>
         </div>
         <div>
