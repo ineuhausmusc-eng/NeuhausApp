@@ -134,3 +134,13 @@
   .offer-pair { gap: 7px; }
   .profile-menu a { gap: 8px; padding-inline: 4px; }
 }
+
+/* Highlight the publisher’s first pick in the profile directory. */
+.profile-menu .publisher-pick {
+  margin-bottom: 9px;
+  padding: 5px;
+  border: 1px solid #506f84;
+  border-radius: 14px;
+  background: #22394a;
+}
+.profile-menu .publisher-pick + li { border-top: 0; }
