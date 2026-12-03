@@ -30,3 +30,12 @@ Required repository variables:
 The workflow fails closed if either value is missing or malformed. Configure Pages
 to use GitHub Actions before committing a marker-based OrderLess bundle to `main`;
 otherwise legacy branch deployment would publish an unusable checkout.
+
+### Search sitemap
+
+The Pages build generates `sitemap.xml` from the staged HTML. To include a new
+search page, give it a single absolute canonical that matches its public HTTPS
+route. For a directory's `index.html`, use the trailing-slash URL. Preview pages,
+redirects and pages with `noindex` stay out. The same build refreshes the existing
+SwiftShift and Prayer Matters sitemap URLs. To verify locally, run
+`python3 .pages/build-sitemap.py _site` against a staged copy of the deployment.

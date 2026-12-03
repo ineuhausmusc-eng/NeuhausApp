@@ -1,0 +1,89 @@
+"""Write sitemaps for the canonical search pages in the GitHub Pages artifact."""
+
+import argparse
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import quote
+from xml.etree import ElementTree
+
+
+class PageMetadata(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.canonicals = []
+        self.excluded = False
+        self.in_head = False
+
+    def handle_starttag(self, tag, attributes):
+        fields = dict(attributes)
+        if tag == "head":
+            self.in_head = True
+        if not self.in_head:
+            return
+        if tag == "link" and "canonical" in (fields.get("rel") or "").lower().split():
+            self.canonicals.append((fields.get("href") or "").strip())
+        if tag != "meta":
+            return
+        if (fields.get("http-equiv") or "").lower().strip() == "refresh":
+            self.excluded = True
+        if (fields.get("name") or "").lower().strip() in {"robots", "googlebot"}:
+            directives = re.split(r"[\s,]+", (fields.get("content") or "").lower())
+            self.excluded |= bool({"noindex", "none"}.intersection(directives))
+
+    def handle_endtag(self, tag):
+        if tag == "head":
+            self.in_head = False
+
+
+def canonical_pages(site, origin):
+    for file in sorted(site.rglob("*.html")):
+        relative = file.relative_to(site)
+        if any(part.startswith(".") for part in relative.parts):
+            continue
+        route = relative.as_posix().removesuffix("index.html") if file.name == "index.html" else relative.as_posix()
+        url = f"{origin}/{quote(route)}"
+        page = PageMetadata()
+        page.feed(file.read_text(encoding="utf-8-sig"))
+        page.close()
+        if page.canonicals == [url] and not page.excluded:
+            yield url
+
+
+def write_sitemap(path, urls):
+    root = ElementTree.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for url in urls:
+        ElementTree.SubElement(ElementTree.SubElement(root, "url"), "loc").text = url
+    tree = ElementTree.ElementTree(root)
+    ElementTree.indent(tree, space="  ")
+    tree.write(path, encoding="utf-8", xml_declaration=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("artifact", type=Path)
+    args = parser.parse_args()
+    site = args.artifact
+    host = (site / "CNAME").read_text().strip()
+    if not re.fullmatch(r"(?:[a-z0-9-]+\.)+[a-z0-9-]+", host):
+        raise SystemExit("CNAME must contain the public host name.")
+    origin = f"https://{host}"
+    urls = list(canonical_pages(site, origin))
+    if f"{origin}/" not in urls:
+        raise SystemExit("The artifact homepage must have an absolute self-canonical URL.")
+    robots = (site / "robots.txt").read_text().splitlines()
+    if f"Sitemap: {origin}/sitemap.xml" not in robots:
+        raise SystemExit("robots.txt must reference the root sitemap on the public host.")
+
+    write_sitemap(site / "sitemap.xml", urls)
+    # Keep the existing app sitemap URLs current for anyone already using them.
+    for app in ("swiftshift", "prayer-matters"):
+        legacy = site / app / "sitemap.xml"
+        if legacy.is_file():
+            prefix = f"{origin}/{app}/"
+            write_sitemap(legacy, (url for url in urls if url.startswith(prefix)))
+    print(f"Wrote the production sitemap with {len(urls)} canonical pages.")
+
+
+if __name__ == "__main__":
+    main()

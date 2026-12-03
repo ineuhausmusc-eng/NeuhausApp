@@ -256,3 +256,61 @@ tbody th{font-weight:600;color:var(--text)}
   .offer-badge,.card-icon,.store-btn,.nav .nav-cta{border:1px solid CanvasText}
   .answer{border-color:CanvasText}
 }
+
+/* Comparison and printable worksheet */
+.methods tbody th { width: 33%; }
+.worksheet-actions { margin-bottom: 28px; }
+.worksheet-print-button {
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text-strong);
+  padding: 10px 18px;
+  min-height: 44px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+.worksheet-print-button:hover { border-color: var(--lav); }
+.worksheet-sheet h2 { margin-top: 0; }
+.worksheet-table { table-layout: fixed; font-size: .9rem; }
+.worksheet-table th:first-child { width: 40%; }
+.worksheet-table th, .worksheet-table td { padding: 8px; vertical-align: middle; }
+.worksheet-table input, .worksheet-table textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--bg-alt);
+  color: var(--text-strong);
+  padding: 6px;
+  font: inherit;
+  font-size: 1rem;
+}
+@media print {
+  @page worksheet { margin: .5in; }
+  body.worksheet-page { page: worksheet; background: white; color: black; font-size: 10pt; line-height: 1.35; }
+  .worksheet-page .site-header, .worksheet-page .site-footer, .worksheet-page .crumbs,
+  .worksheet-page .skip, .worksheet-page .no-print { display: none !important; }
+  .worksheet-page .wrap, .worksheet-page .article { max-width: none; margin: 0; padding: 0; }
+  .worksheet-page .table-box { overflow: visible; border-radius: 0; }
+  .worksheet-page .worksheet-sheet,
+  .worksheet-page .worksheet-sheet * { color: black !important; background: white !important; border-color: #666 !important; }
+  .worksheet-page .worksheet-help { margin-bottom: 8px; }
+  .worksheet-page .worksheet-table tr { break-inside: avoid; }
+  .worksheet-page .worksheet-table th, .worksheet-page .worksheet-table td { padding: 2px 6px; }
+  .worksheet-page .worksheet-table input, .worksheet-page .worksheet-table textarea {
+    min-height: 18px;
+    height: 18px;
+    border: 0;
+    border-bottom: 1px solid;
+    border-radius: 0;
+    padding: 0 2px;
+    font-size: 10pt;
+  }
+  .worksheet-page .worksheet-table textarea { height: 29px; resize: none; }
+  .worksheet-page .worksheet-sheet h2 { font-size: 18pt; }
+  .worksheet-page .worksheet-sheet h3 { font-size: 11pt; }
+  .worksheet-page .note { padding: 0; }
+}

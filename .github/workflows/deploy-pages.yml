@@ -46,6 +46,9 @@ jobs:
           VITE_TIKTOK_PIXEL_ID: ${{ vars.VITE_TIKTOK_PIXEL_ID }}
         run: node .pages/inject-orderless-config.mjs _site
 
+      - name: Generate production sitemaps
+        run: python3 .pages/build-sitemap.py _site
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
 
