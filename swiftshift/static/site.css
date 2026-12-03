@@ -221,8 +221,9 @@ tbody th{font-weight:600;color:var(--text)}
 
 @media (max-width:560px){
   .section{padding:60px 0}
-  .hero{padding:44px 0 60px}
+  .hero{padding:32px 0 60px}
   .hero .wrap{gap:40px}
+  .hero-copy .lede{font-size:1.125rem;margin-bottom:20px}
   .hero-shot img{width:260px}
   .steps{grid-template-columns:1fr;gap:14px}
   .store-shot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -313,4 +314,120 @@ tbody th{font-weight:600;color:var(--text)}
   .worksheet-page .worksheet-sheet h2 { font-size: 18pt; }
   .worksheet-page .worksheet-sheet h3 { font-size: 11pt; }
   .worksheet-page .note { padding: 0; }
+}
+
+/* Hourly and salary offer calculator */
+.pay-calculator {
+  margin: 32px 0;
+  padding: clamp(16px, 4vw, 28px);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.pay-calculator h2 { margin-top: 0; }
+.pay-calculator-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 12px 16px;
+}
+.pay-calculator label { display: grid; gap: 6px; font-weight: 650; }
+.pay-calculator input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg-alt);
+  color: var(--text);
+  font: inherit;
+}
+.pay-calculator button {
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--bg-deep);
+  background: var(--lav);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pay-calculator button:hover { background: var(--mint); }
+.pay-calculator output:not(:empty) {
+  display: block;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--mint);
+  background: var(--bg-alt);
+}
+.pay-calculator .note { margin: 14px 0 0; }
+
+/* Mobile-first revision: compact header, centered composition, clear routes */
+:root{--gutter:20px}
+.nav a{white-space:nowrap}
+.disclosure{margin:16px 0 0;padding:12px 14px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--text-2);font-size:.95rem;text-align:left}
+.disclosure strong{color:var(--text-strong)}
+.method-list{display:grid;gap:16px;margin:0 0 1.4em}
+.method{position:relative;overflow:hidden;min-width:0;padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,var(--surface-2),var(--surface))}
+.method::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--lav)}
+.method.mint::before{background:var(--mint)}
+.method.pair::before{background:var(--pair-grad)}
+.method .eyebrow{margin:0 0 8px;font-size:.78rem}
+.method.mint .eyebrow,.method.mint .method-link{color:var(--mint-text)}
+.article .method h3{margin:0 0 8px}
+.method p{margin:0 0 10px;color:var(--text-2)}
+.method p strong{color:var(--text-strong)}
+.article .method ul{margin:0 0 4px;padding-left:1.2em;color:var(--text-2);font-size:.98rem}
+.method-link{display:inline-block;padding:11px 0;line-height:1.35;font-weight:700;text-decoration:none}
+.method-link:hover{text-decoration:underline}
+.method-results{margin:0 0 1em}
+.method-results>div{padding:10px 0 14px;border-top:1px solid var(--line)}
+.method-results dt{font-weight:700}
+.method-results dt a{display:inline-flex;align-items:center;min-height:44px}
+.method-results dd{margin:0;color:var(--text-2)}
+.related h2{margin-top:0;font-size:1.15rem}
+.related a{display:inline-flex;align-items:center;min-height:44px}
+.routes-more{margin:20px 0 0;text-align:center}
+.routes .lede{margin-bottom:0}
+
+@media (max-width:720px){
+  .wrap{padding:0 var(--gutter)}
+  .hero .wrap{flex-direction:column;align-items:center;text-align:center}
+  .hero-copy{flex:none;width:100%;max-width:34rem}
+  .app-id{flex-direction:column;justify-content:center;gap:12px;margin-bottom:16px}
+  .hero h1{max-width:13em;margin-inline:auto}
+  .hero-copy .lede{text-align:left}
+  .cta-row{justify-content:center}
+  .hero-shot{flex:none}
+  .section .wrap>h2,.final h2{text-align:center}
+  .section-head{flex-direction:column;align-items:center;text-align:center}
+  .store-shot-grid .store-shot:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
+  .crumbs ol{justify-content:center}
+  .article>header{text-align:center}
+  .article>header .lede{text-align:left}
+}
+@media (max-width:560px){
+  .site-header .wrap{flex-wrap:nowrap;gap:8px;padding-top:8px;padding-bottom:8px}
+  .brand{flex:none}
+  .brand .wordmark{width:112px}
+  .nav{flex-wrap:nowrap;gap:2px}
+  .nav a{padding:10px 8px;font-size:.9rem}
+  .nav .nav-cta{padding:8px 12px;margin-left:2px}
+  .hero{padding:28px 0 52px}
+  .guide-card{padding:20px}
+  .guide-card h3{font-size:1.2rem}
+  .method{padding:18px}
+  .store-btn{min-height:58px;padding:9px 26px}
+}
+@media (max-width:360px){
+  h1{font-size:1.95rem}
+}
+@media (max-width:419px){
+  /* Support stays in the footer on the narrowest phones */
+  .site-header .nav a[href="/swiftshift/support/"]{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
 }

@@ -22,7 +22,6 @@
 
   select();
   [...triggers, ...links].forEach((control) => { control.hidden = false; });
-  hero.classList.add("is-interactive");
 
   triggers.forEach((button) => {
     button.addEventListener("pointerenter", (event) => {
