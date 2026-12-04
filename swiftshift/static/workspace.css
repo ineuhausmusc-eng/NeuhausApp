@@ -31,7 +31,7 @@
   .hero, .app-comparison-intro, .final { background: transparent; }
   .section.alt { background: #0a172d63; }
   .site-header, .ss-header, .site-footer, .ss-footer { background: #091120d9; }
-  .guide-card, .card, .method, .step-visual, .ss-card, .app-profile, .ss-signature {
+  .guide-card, .card, .method, .ss-card, .app-profile, .ss-signature {
     background: linear-gradient(135deg, #23344adb, #111d2ee8 72%);
     border-color: #7189a65e;
   }

@@ -69,6 +69,7 @@
 
 <link rel="stylesheet" href="/swiftshift/static/try-compare/preview.css?v=prism">
 <script type="module" src="/swiftshift/static/try-compare/preview.js?v=prism"></script>
+<link rel="stylesheet" href="/swiftshift/static/landing/windows.css?v=app-panels">
 </head>
 <body>
 <div class="workspace-ink" aria-hidden="true"></div>
@@ -129,28 +130,28 @@
 
 <section class="section alt routes" id="guides" aria-labelledby="guides-title">
   <div class="wrap">
-    <h2 id="guides-title">Free ways to compare job offers</h2>
+    <h2 class="ss-workspace-title" id="guides-title">Free ways to compare job offers</h2>
     <p class="lede">Work through a comparison example, fill in a printable worksheet, or calculate hourly and annual pay in your browser.</p>
     <div class="grid wide mt-md">
-      <a class="guide-card" href="/swiftshift/guides/job-offer-comparison-tools/">
+      <a class="guide-card ss-resource" href="/swiftshift/guides/job-offer-comparison-tools/">
         <p class="eyebrow">Guide</p>
         <h3>How to compare two job offers</h3>
         <p>One worked example in the worksheet, the calculator, and SwiftShift, so you can pick a method.</p>
         <span class="more">Compare the methods</span>
       </a>
-      <a class="guide-card mint" href="/swiftshift/guides/job-offer-comparison-worksheet/">
+      <a class="guide-card ss-resource" href="/swiftshift/guides/job-offer-comparison-worksheet/">
         <p class="eyebrow">Printable</p>
         <h3>Free job offer comparison worksheet</h3>
         <p>Record two offers side by side, then work out annual pay, commute hours, and value per hour.</p>
         <span class="more">Open the worksheet</span>
       </a>
-      <a class="guide-card" href="/swiftshift/guides/compare-hourly-and-salary-job-offers/">
+      <a class="guide-card ss-resource" href="/swiftshift/guides/compare-hourly-and-salary-job-offers/">
         <p class="eyebrow">Calculator</p>
         <h3>Hourly vs. salary calculator</h3>
         <p>Turn an hourly rate into annual base pay and see the hourly rate that matches a salary.</p>
         <span class="more">Compare hourly and salary</span>
       </a>
-      <a class="guide-card mint" href="/swiftshift/guides/is-a-higher-paying-job-worth-a-longer-commute/">
+      <a class="guide-card ss-resource" href="/swiftshift/guides/is-a-higher-paying-job-worth-a-longer-commute/">
         <p class="eyebrow">Commute</p>
         <h3>Is a higher-paying job worth a longer commute?</h3>
         <p>A worked example: a $4,000 raise becomes a $500 difference after travel costs, with 375 more hours spent commuting.</p>
@@ -177,7 +178,9 @@
 
 <section class="section comparison-section" id="what-it-compares" aria-labelledby="inputs-title">
   <div class="wrap">
-    <h2 id="inputs-title">Compare pay, paid time off, and commuting</h2>
+    <div class="ss-heading-window">
+      <h2 class="ss-workspace-title" id="inputs-title">Compare pay, paid time off, and commuting</h2>
+    </div>
     <div class="comparison-layout mt-lg">
       <dl class="offer-factors">
         <div><dt>Hourly or annual pay</dt><dd>Put a salary and an hourly offer on the same annual basis.</dd></div>
@@ -185,13 +188,14 @@
         <div><dt>Commute time and distance</dt><dd>Include the extra hours and miles that come with going to work.</dd></div>
         <div><dt>Your current job</dt><dd>Use the same inputs to see what you’d gain or give up by moving.</dd></div>
       </dl>
-      <div class="commute-story">
-        <img src="/swiftshift/static/editorial/parking-gate-560.webp"
-          srcset="/swiftshift/static/editorial/parking-gate-560.webp 560w, /swiftshift/static/editorial/parking-gate-1120.webp 1120w"
-          sizes="(max-width: 760px) calc(100vw - 40px), 500px" width="1120" height="747" loading="lazy" decoding="async" alt="">
+      <div class="commute-story ss-window">
         <div class="commute-story-copy">
           <h3>Parking and tolls</h3>
           <p>Costs you pay on every onsite day can eat into a raise.</p>
+          <dl class="ss-values ss-parking-values">
+            <div><dt>Parking cost per shift</dt><dd>$12</dd></div>
+            <div><dt>Toll cost per shift</dt><dd>$0</dd></div>
+          </dl>
           <details class="example-details">
             <summary>See what $12 a day adds up to</summary>
             <p>$12 × 3 days a week × 48 weeks = <strong>$1,728 a year</strong> in parking.</p>
@@ -205,13 +209,16 @@
 
 <section class="section alt workflow-section" id="how-it-works" aria-labelledby="how-title">
   <div class="wrap">
-    <h2 id="how-title">How the comparison works</h2>
+    <h2 class="ss-workspace-title" id="how-title">How the comparison works</h2>
     <p class="lede">Follow one example from the offer letters to a decision you can explain.</p>
     <ol class="steps mt-lg" role="list">
       <li class="step">
-        <div class="step-visual offer-slips">
-          <div><span>Hourly offer</span><strong>$32/hr</strong><small>38 hr/week · 50 weeks</small></div>
-          <div><span>Salaried offer</span><strong>$65,000</strong><small>Annual base pay</small></div>
+        <div class="ss-window ss-step-window">
+          <img class="ss-scene" src="/swiftshift/static/landing/prism-pick.webp" width="630" height="469" loading="lazy" decoding="async" alt="">
+          <div class="ss-values ss-offer-values">
+            <div><span>Hourly offer</span><strong>$32/hr</strong><small>38 hr/week · 50 weeks</small></div>
+            <div><span>Salaried offer</span><strong>$65,000</strong><small>Annual base pay</small></div>
+          </div>
         </div>
         <div class="step-copy">
           <h3>Enter both offers</h3>
@@ -219,9 +226,10 @@
         </div>
       </li>
       <li class="step">
-        <div class="step-visual value-compare">
-          <p>Value per hour after parking and commute</p>
-          <dl>
+        <div class="ss-window ss-step-window">
+          <img class="ss-scene" src="/swiftshift/static/landing/split-lens.webp" width="630" height="469" loading="lazy" decoding="async" alt="">
+          <p class="ss-result-label">Value per hour after parking and commute</p>
+          <dl class="ss-values ss-result-values">
             <div><dt>Remote</dt><dd>$32.00</dd></div>
             <div><dt>Hybrid</dt><dd>$31.20</dd></div>
           </dl>
@@ -232,9 +240,12 @@
         </div>
       </li>
       <li class="step">
-        <div class="step-visual report-visual" aria-hidden="true">
-          <span class="report-sheet"><span class="report-lines"></span></span>
-          <span class="report-format">PDF</span>
+        <div class="ss-window ss-step-window ss-report-window">
+          <img class="ss-scene" src="/swiftshift/static/landing/folders.webp" width="630" height="469" loading="lazy" decoding="async" alt="">
+          <div class="ss-report-label">
+            <img src="/swiftshift/static/icons/swiftshift-app-icon-192.png" width="32" height="32" loading="lazy" alt="">
+            <span>Comparison report</span><span class="ss-report-type">PDF</span>
+          </div>
         </div>
         <div class="step-copy">
           <h3>Save or share your result</h3>
@@ -248,7 +259,7 @@
 
 <section class="section" id="app-store-screenshots" aria-labelledby="screenshots-title">
   <div class="wrap">
-    <h2 id="screenshots-title">See SwiftShift on iPhone</h2>
+    <h2 class="ss-workspace-title" id="screenshots-title">See SwiftShift on iPhone</h2>
     <p class="lede">Screens from the App Store listing.</p>
     <div class="store-shot-grid mt-lg">
       <figure class="store-shot">
@@ -325,12 +336,26 @@
 
 <section class="section" id="three-numbers" aria-labelledby="numbers-title">
   <div class="wrap">
-    <h2 id="numbers-title">Three numbers that mean different things</h2>
-    <p class="lede">Offers are easier to compare once you separate these. Every example on this site is before taxes.</p>
-    <div class="grid wide mt-md">
-      <div class="card term"><h3>Annual base pay</h3><p>The salary, or the hourly rate × paid hours per week × paid weeks per year.</p></div>
-      <div class="card term mint"><h3>Estimated value after included costs</h3><p>Base pay minus the direct costs you include, such as parking, tolls and other travel costs.</p></div>
-      <div class="card term pair"><h3>Effective hourly value</h3><p>That estimated value spread across the time the job takes, which can include commuting.</p></div>
+    <h2 class="ss-workspace-title" id="numbers-title">Three numbers that mean different things</h2>
+    <p class="lede">Here’s how the $65,000 hybrid offer changes once you count parking and commute time. All three figures are before taxes.</p>
+    <div class="ss-window ss-metrics mt-md">
+      <dl class="ss-metric-list">
+        <div>
+          <dt>Annual base pay</dt>
+          <dd class="ss-metric-amount">$65,000</dd>
+          <dd>The salary, or the hourly rate × paid hours per week × paid weeks per year.</dd>
+        </div>
+        <div>
+          <dt>Estimated value after included costs</dt>
+          <dd class="ss-metric-amount">$63,272</dd>
+          <dd>Base pay minus direct costs. In the hybrid example, parking costs $1,728 a year.</dd>
+        </div>
+        <div>
+          <dt>Effective hourly value</dt>
+          <dd class="ss-metric-amount">$31.20/hr</dd>
+          <dd>The estimated value spread across work and commute hours in the hybrid example.</dd>
+        </div>
+      </dl>
     </div>
   </div>
 </section>
