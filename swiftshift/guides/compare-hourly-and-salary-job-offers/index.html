@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hourly to Salary Calculator | SwiftShift</title>
+<title>Hourly to Salary Calculator and Salary to Hourly | SwiftShift</title>
 <meta name="description" content="Convert hourly pay to annual salary before taxes. Enter your hourly rate, paid hours per week, and paid weeks per year. Compare a salary offer if you have one.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://neuhausapps.com/swiftshift/guides/compare-hourly-and-salary-job-offers/">
@@ -16,11 +16,11 @@
 <link rel="stylesheet" href="/swiftshift/static/site.css?v=annual">
   <link rel="stylesheet" href="/swiftshift/static/workspace.css?v=ink2">
   <script defer src="/swiftshift/static/workspace.js?v=ink2"></script>
-<script src="/swiftshift/static/hourly-salary-calculator.js?v=annual" defer></script>
+<script src="/swiftshift/static/hourly-salary-calculator.js?v=two-way" defer></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="SwiftShift Job Compare">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Hourly to Salary Calculator | SwiftShift">
+<meta property="og:title" content="Hourly to Salary Calculator and Salary to Hourly | SwiftShift">
 <meta property="og:description" content="Convert hourly pay to annual salary before taxes. Enter your hourly rate, paid hours per week, and paid weeks per year. Compare a salary offer if you have one.">
 <meta property="og:url" content="https://neuhausapps.com/swiftshift/guides/compare-hourly-and-salary-job-offers/">
 <meta property="og:image" content="https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/which-offer-pays-more-720.jpg">
@@ -29,7 +29,7 @@
 <meta property="og:image:height" content="1565">
 <meta property="og:image:alt" content="SwiftShift 1.1.1 App Store screenshot showing a comparison report for two job offers.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Hourly to Salary Calculator | SwiftShift">
+<meta name="twitter:title" content="Hourly to Salary Calculator and Salary to Hourly | SwiftShift">
 <meta name="twitter:description" content="Convert hourly pay to annual salary before taxes. Enter your hourly rate, paid hours per week, and paid weeks per year. Compare a salary offer if you have one.">
 <meta name="twitter:image" content="https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/which-offer-pays-more-720.jpg">
 <meta name="twitter:image:alt" content="SwiftShift 1.1.1 App Store screenshot showing a comparison report for two job offers.">
@@ -85,8 +85,9 @@
 }</script>
 
 <script defer src="/swiftshift/static/analytics.js?v=ga4"></script>
+<link rel="stylesheet" href="/swiftshift/static/landing/windows.css?v=workspace-guide">
 </head>
-<body>
+<body class="ss-marketing">
 <div class="workspace-ink" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
@@ -107,7 +108,7 @@
 <h1>Hourly to salary calculator</h1>
 <p class="meta">Updated <time datetime="2026-12-04">December 4, 2026</time> · About 3 min read · Neuhaus Apps</p>
 </header>
-<p class="lede">See what an hourly rate adds up to in a year, before taxes. If you have a salary offer, you can compare it here, too.</p>
+<p class="lede">See what an hourly rate adds up to in a year, before taxes. You can also <a href="#salary-to-hourly">convert salary to hourly pay</a>.</p>
 
 <section class="pay-calculator" aria-labelledby="pay-calculator-title" hidden>
   <h2 id="pay-calculator-title">Calculate annual pay</h2>
@@ -138,6 +139,20 @@
     </output>
   </form>
   <p class="note">The estimate covers base pay before tax. Compare overtime, benefits, commute costs, and the hours you actually expect to work separately.</p>
+</section>
+
+<section class="pay-calculator" id="salary-to-hourly" aria-labelledby="salary-to-hourly-title">
+  <h2 id="salary-to-hourly-title">Salary to hourly calculator</h2>
+  <p>Divide annual salary by paid hours per week and paid weeks per year. For example, $70,000 at 40 hours a week for 52 weeks is $33.65 per hour before taxes.</p>
+  <form id="salary-to-hourly-form" autocomplete="off" hidden>
+    <div class="pay-calculator-fields">
+      <label>Annual salary ($)<input name="salary" type="number" min="0" max="10000000000" step="0.01" value="70000" inputmode="decimal" required></label>
+      <label>Paid hours per week<input name="hours" type="number" min="0.01" max="168" step="0.01" value="40" inputmode="decimal" required></label>
+      <label>Paid weeks per year<input name="weeks" type="number" min="0.01" max="53" step="0.01" value="52" inputmode="decimal" required></label>
+    </div>
+    <button type="submit">Calculate hourly pay</button>
+    <output aria-live="polite" aria-atomic="true" hidden><span>Hourly equivalent before taxes</span><strong data-hourly></strong></output>
+  </form>
 </section>
 
 <h2 id="formula">How to convert hourly pay to annual salary</h2>
@@ -178,7 +193,8 @@
   <figcaption>SwiftShift's 1.1.1 App Store listing shows effective hourly values and paid time off side by side.</figcaption>
 </figure>
 
-<h2 id="hours">Check the hours behind a salary, too</h2>
+<h2 id="hours">Hourly vs. salary comparisons</h2>
+<p>Hourly pay changes with paid hours. A salary states annual base pay up front, and its hourly equivalent depends on the hours you expect to work. Ask how each employer handles paid leave and overtime, then compare both offers with the schedules you expect.</p>
 <p>A salary has expected hours even when the offer letter does not list them. Under the same assumptions as the hourly job, 40 hours a week for 50 weeks is 2,000 hours, and $70,000 over 2,000 hours is $35.00 an hour. If the salaried role expects more hours than that, its hourly figure drops. Ask what a normal week looks like, including evenings, call or weekend work.</p>
 <p>Comparing per-hour figures this way is a check on the annual numbers. It does not replace them.</p>
 

@@ -44,3 +44,21 @@ salaryOption.addEventListener('toggle', () => {
 salary.disabled = !salaryOption.open;
 calculator.closest('section').hidden = false;
 calculatePay();
+
+const reverseCalculator = document.querySelector('#salary-to-hourly-form');
+const reverseResult = reverseCalculator.querySelector('output');
+const reverseFields = reverseCalculator.elements;
+
+function calculateHourlyPay() {
+  const paidHours = reverseFields.hours.valueAsNumber * reverseFields.weeks.valueAsNumber;
+  reverseResult.querySelector('[data-hourly]').textContent = dollars.format(reverseFields.salary.valueAsNumber / paidHours);
+  reverseResult.hidden = false;
+}
+
+reverseCalculator.addEventListener('submit', event => {
+  event.preventDefault();
+  calculateHourlyPay();
+});
+reverseCalculator.addEventListener('input', () => { reverseResult.hidden = true; });
+reverseCalculator.hidden = false;
+calculateHourlyPay();
