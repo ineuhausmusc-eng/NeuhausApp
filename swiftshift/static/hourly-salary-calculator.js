@@ -1,35 +1,46 @@
 const calculator = document.querySelector('#pay-calculator');
-const [rate, hours, weeks, salary] = calculator.querySelectorAll('input');
+const rate = calculator.querySelector('#calc-rate');
+const hours = calculator.querySelector('#calc-hours');
+const weeks = calculator.querySelector('#calc-weeks');
+const salary = calculator.querySelector('#calc-salary');
+const salaryOption = calculator.querySelector('.pay-salary-option');
 const result = calculator.querySelector('output');
+const annual = result.querySelector('[data-annual]');
+const comparison = result.querySelector('[data-comparison]');
 const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 
-function comparePay() {
+function calculatePay() {
   const paidHours = hours.valueAsNumber * weeks.valueAsNumber;
-  const hourlyAnnualCents = Math.round(rate.valueAsNumber * paidHours * 100);
-  const salaryCents = Math.round(salary.valueAsNumber * 100);
-  const difference = hourlyAnnualCents - salaryCents;
-  const annualHourlyPay = dollars.format(hourlyAnnualCents / 100);
-  const gap = dollars.format(Math.abs(difference) / 100);
-  const matchingRate = dollars.format(salaryCents / 100 / paidHours);
-
-  let comparison = 'Both offers have the same annual base pay.';
-  if (difference > 0) {
-    comparison = `The hourly offer pays ${gap} more a year in base pay.`;
-  } else if (difference < 0) {
-    comparison = `The salaried offer pays ${gap} more a year in base pay.`;
+  const annualCents = Math.round(rate.valueAsNumber * paidHours * 100);
+  annual.textContent = dollars.format(annualCents / 100);
+  comparison.textContent = '';
+  if (!salary.disabled && salary.value !== '') {
+    const salaryCents = Math.round(salary.valueAsNumber * 100);
+    const difference = annualCents - salaryCents;
+    const gap = dollars.format(Math.abs(difference) / 100);
+    const matchingRate = dollars.format(salaryCents / 100 / paidHours);
+    const comparisonText = difference === 0
+      ? 'Both offers have the same annual base pay.'
+      : 'The ' + (difference > 0 ? 'hourly' : 'salaried') + ' offer pays ' + gap + ' more a year in base pay.';
+    comparison.textContent = comparisonText + ' About ' + matchingRate + ' per hour matches that salary at the hours and weeks entered.';
   }
-
-  result.textContent = `The hourly offer comes to ${annualHourlyPay} a year. ${comparison} At these paid hours and weeks, about ${matchingRate} per hour matches the salary.`;
+  result.hidden = false;
 }
 
-calculator.addEventListener('submit', (event) => {
+calculator.addEventListener('submit', event => {
   event.preventDefault();
-  comparePay();
+  calculatePay();
 });
 
 calculator.addEventListener('input', () => {
-  result.textContent = '';
+  result.hidden = true;
 });
 
+salaryOption.addEventListener('toggle', () => {
+  salary.disabled = !salaryOption.open;
+  if (calculator.checkValidity()) calculatePay();
+});
+
+salary.disabled = !salaryOption.open;
 calculator.closest('section').hidden = false;
-comparePay();
+calculatePay();
