@@ -1,4 +1,16 @@
 @font-face {
+  font-family: SwiftShift DM;
+  src: url('../try-compare/DMSans-Regular.ttf') format('truetype');
+  font-display: swap;
+  font-weight: 400;
+}
+@font-face {
+  font-family: SwiftShift DM;
+  src: url('../try-compare/DMSans-Bold.ttf') format('truetype');
+  font-display: swap;
+  font-weight: 700;
+}
+@font-face {
   font-family: "SwiftShift DM";
   src: url('DMSans-SemiBold.ttf') format('truetype');
   font-display: swap;
@@ -13,7 +25,7 @@
 }
 
 /* WorkspaceGlass for form and tool surfaces, ComparisonGlass for offer values. */
-:is(.routes, .comparison-section, .workflow-section, #three-numbers, #app-store-screenshots) {
+.ss-marketing {
   --ss-panel-face: #18203951;
   --ss-panel-edge: #b5a6e68a;
   --ss-inset-face: #141b365c;
@@ -268,4 +280,72 @@
 
 @media (forced-colors: active) {
   :is(.ss-heading-window, .ss-window, .offer-factors) { border-color: CanvasText; }
+}
+
+@media screen {
+  .ss-marketing :is(.article h1, .article h2, .article h3, .section h2, .app-comparison-headline h1, .app-comparison-content h2, .ss-card h2) {
+    font-family: "SwiftShift DM", system-ui, sans-serif;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+
+  .ss-marketing :is(.pay-calculator, .answer, .callout, .method, .guide-card, .app-profile, .app-glance-row, .app-comparison-disclosure, .app-comparison-hero nav, .app-baseline-steps li, .app-directory, .ss-card) {
+    border: 1px solid var(--ss-panel-edge);
+    border-radius: 20px;
+    background: var(--ss-panel-face);
+  }
+
+  .ss-marketing :is(.faq details, .table-box, .app-profile-facts, .pay-calculator input, .pay-calculator summary) {
+    border: 1px solid var(--ss-inset-edge);
+    border-radius: 12px;
+    background: var(--ss-inset-face);
+  }
+
+  .ss-marketing :is(.pay-calculator h2, .guide-card h3, .method h3) {
+    font-family: "SwiftShift Bricolage", "SwiftShift DM", sans-serif;
+    color: #f1e7ff;
+    margin-top: 0;
+  }
+
+  .ss-marketing .pay-calculator h2 { text-align: center; }
+  .ss-marketing .pay-calculator > p:first-of-type { margin-inline: auto; max-width: 56ch; text-align: center; }
+  .ss-marketing .pay-calculator { padding: clamp(14px, 4vw, 24px); scroll-margin-top: 72px; }
+  .ss-marketing .pay-calculator summary { padding-inline: 12px; }
+  .ss-marketing .pay-calculator input { color: #f7f3ff; font-size: 1rem; }
+  .ss-marketing .pay-calculator label { color: #e6e0f6; font-weight: 600; }
+  .ss-marketing .pay-calculator label input { margin: 0; }
+  .ss-marketing .pay-calculator button {
+    display: block;
+    min-width: min(100%, 210px);
+    margin-inline: auto;
+    color: #191221;
+    background: linear-gradient(110deg, #e899f0, #b5aaf6 33%, #8ad6f6 66%, #73eec2);
+    border: 1px solid #dfdcff;
+    border-radius: 14px;
+  }
+  .ss-marketing .pay-calculator button:hover { filter: brightness(1.1); }
+  .ss-marketing .pay-calculator output:not([hidden]) {
+    border: 1px solid #b8c7f253;
+    border-top-color: #76b7ff99;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #548cff3e, #172240b0 46%, #101a30cc);
+    text-align: center;
+  }
+  .ss-marketing .pay-calculator output strong { color: #a3d6ff; font-variant-numeric: tabular-nums; }
+  .ss-marketing .app-profile:target { border-color: #a3d6ff; box-shadow: 0 0 0 1px #a3d6ff; }
+  .ss-marketing :is(.guide-card, .app-learn):is(:hover, :focus-visible) { border-color: var(--ss-action-edge); }
+}
+
+@media screen and (max-width: 760px) {
+  .ss-marketing .article > .lede { margin-inline: auto; }
+  .ss-marketing :is(.callout, .method-list, .guide-card) { text-align: center; }
+  .ss-marketing .callout { justify-content: center; }
+  .ss-marketing .site-footer .wrap { row-gap: 12px; }
+}
+
+@media screen and (max-width: 420px) {
+  .ss-marketing .pay-calculator-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ss-marketing .pay-calculator-fields label { grid-template-rows: 1fr auto; font-size: .89rem; line-height: 1.25; }
+  .ss-marketing .pay-calculator-fields > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .ss-marketing .pay-calculator input { min-width: 0; }
 }
