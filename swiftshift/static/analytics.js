@@ -1,5 +1,7 @@
 (() => {
-  const { page, preview, measurementId } = document.currentScript.dataset;
+  const { preview } = document.currentScript.dataset;
+  const page = location.pathname;
+  const measurementId = 'G-1LRP7202XN';
   const eventName = 'app_store_click';
 
   function watchStoreLinks(report) {
@@ -29,12 +31,30 @@
     return;
   }
 
-  if (!measurementId || location.origin !== 'https://neuhausapps.com') return;
+  if (location.origin !== 'https://neuhausapps.com' || !page.startsWith('/swiftshift/')) return;
 
   const storageKey = 'swiftshift-analytics-consent';
   const disableKey = `ga-disable-${measurementId}`;
-  const panel = document.getElementById('analytics-choice');
-  const settings = document.getElementById('analytics-settings');
+  const panel = document.createElement('section');
+  panel.id = 'analytics-choice';
+  panel.className = 'analytics-choice';
+  panel.hidden = true;
+  panel.setAttribute('aria-labelledby', 'analytics-choice-title');
+  panel.innerHTML = `
+    <h2 id="analytics-choice-title">Optional website analytics</h2>
+    <p>Help us see which SwiftShift pages people visit and which App Store links they use. <a href="/swiftshift/support/#website-analytics">Privacy details</a></p>
+    <div class="analytics-actions">
+      <button type="button" data-analytics-choice="denied">Decline</button>
+      <button type="button" data-analytics-choice="granted">Allow analytics</button>
+    </div>`;
+  document.body.append(panel);
+
+  const settings = document.createElement('button');
+  settings.type = 'button';
+  settings.id = 'analytics-settings';
+  settings.textContent = 'Analytics settings';
+  const footer = document.querySelector('.site-footer .wrap') || document.querySelector('footer');
+  footer.append(settings);
   let choice;
   let started = false;
   let openedFromSettings = false;
@@ -65,6 +85,7 @@
     });
     gtag('js', new Date());
     gtag('config', measurementId, {
+      send_page_view: true,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
     });
@@ -74,7 +95,6 @@
     document.head.append(script);
   }
 
-  settings.hidden = false;
   panel.hidden = choice === 'granted' || choice === 'denied';
   if (choice === 'granted') startAnalytics();
 

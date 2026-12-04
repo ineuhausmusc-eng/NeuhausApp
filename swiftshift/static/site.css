@@ -55,7 +55,9 @@ p{margin:0 0 1em}
 
 /* Analytics choice (production, only when a measurement ID is configured) */
 .analytics-choice{position:fixed;z-index:11;right:16px;bottom:16px;left:16px;max-width:400px;margin-left:auto;padding:18px;border:1px solid var(--line-strong);border-radius:16px;background:var(--surface);box-shadow:0 12px 40px rgba(0,0,0,.6);font-size:.9rem}
-.analytics-choice h2{font-size:1.125rem}
+.analytics-choice h2{font-size:1.125rem;margin:0 0 6px}
+.analytics-choice p{margin:0 0 10px}
+.analytics-choice a{color:var(--lav-text)}
 .analytics-actions{display:flex;flex-wrap:wrap;gap:8px}
 .analytics-actions button,#analytics-settings{font:inherit;color:var(--lav-text);cursor:pointer}
 .analytics-actions button{padding:8px 14px;border:1px solid var(--line-strong);border-radius:999px;background:var(--bg);min-height:44px;color:var(--text)}
@@ -533,4 +535,18 @@ tbody th{font-weight:600;color:var(--text)}
 @keyframes reveal-example {
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+.pay-calculator .pay-salary-option { margin-top: 12px; }
+.pay-salary-option summary { min-height: 44px; padding-block: 9px; cursor: pointer; color: var(--lav-text); }
+.pay-salary-option label { margin-top: 5px; }
+.pay-calculator output[hidden] { display: none; }
+.pay-calculator output > span { display: block; }
+.pay-calculator output > span:empty { display: none; }
+.pay-calculator output strong { display: block; color: var(--mint-text); font-size: clamp(1.55rem, 5vw, 2.25rem); }
+@media (max-width: 560px) {
+  .pay-calculator { margin-block: 20px 28px; }
+  .pay-calculator h2 { text-align: center; }
+  .pay-calculator-fields { gap: 9px; }
+  .pay-calculator button { width: 100%; }
 }

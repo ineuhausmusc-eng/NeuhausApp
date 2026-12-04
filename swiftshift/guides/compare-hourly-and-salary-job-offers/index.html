@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hourly vs. Salary Job Offer Calculator | SwiftShift</title>
-<meta name="description" content="Compare an hourly offer with a salary. Enter the rate, paid hours, and paid weeks to see annual base pay and the hourly rate that matches the salary.">
+<title>Hourly to Salary Calculator | SwiftShift</title>
+<meta name="description" content="Convert hourly pay to annual salary before taxes. Enter your hourly rate, paid hours per week, and paid weeks per year. Compare a salary offer if you have one.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://neuhausapps.com/swiftshift/guides/compare-hourly-and-salary-job-offers/">
 <meta name="theme-color" content="#101525">
@@ -13,15 +13,15 @@
 <link rel="icon" href="/swiftshift/static/icons/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/swiftshift/static/icons/swiftshift-app-icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/swiftshift/static/icons/swiftshift-app-icon-180.png">
-<link rel="stylesheet" href="/swiftshift/static/site.css?v=ink2">
+<link rel="stylesheet" href="/swiftshift/static/site.css?v=annual">
   <link rel="stylesheet" href="/swiftshift/static/workspace.css?v=ink2">
   <script defer src="/swiftshift/static/workspace.js?v=ink2"></script>
-<script src="/swiftshift/static/hourly-salary-calculator.js" defer></script>
+<script src="/swiftshift/static/hourly-salary-calculator.js?v=annual" defer></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="SwiftShift Job Compare">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Hourly vs. Salary Job Offer Calculator | SwiftShift">
-<meta property="og:description" content="Compare an hourly offer with a salary. Enter the rate, paid hours, and paid weeks to see annual base pay and the hourly rate that matches the salary.">
+<meta property="og:title" content="Hourly to Salary Calculator | SwiftShift">
+<meta property="og:description" content="Convert hourly pay to annual salary before taxes. Enter your hourly rate, paid hours per week, and paid weeks per year. Compare a salary offer if you have one.">
 <meta property="og:url" content="https://neuhausapps.com/swiftshift/guides/compare-hourly-and-salary-job-offers/">
 <meta property="og:image" content="https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/which-offer-pays-more-720.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -29,23 +29,23 @@
 <meta property="og:image:height" content="1565">
 <meta property="og:image:alt" content="SwiftShift 1.1.1 App Store screenshot showing a comparison report for two job offers.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Hourly vs. Salary Job Offer Calculator | SwiftShift">
-<meta name="twitter:description" content="Compare an hourly offer with a salary. Enter the rate, paid hours, and paid weeks to see annual base pay and the hourly rate that matches the salary.">
+<meta name="twitter:title" content="Hourly to Salary Calculator | SwiftShift">
+<meta name="twitter:description" content="Convert hourly pay to annual salary before taxes. Enter your hourly rate, paid hours per week, and paid weeks per year. Compare a salary offer if you have one.">
 <meta name="twitter:image" content="https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/which-offer-pays-more-720.jpg">
 <meta name="twitter:image:alt" content="SwiftShift 1.1.1 App Store screenshot showing a comparison report for two job offers.">
 <meta property="article:published_time" content="2026-12-02">
-<meta property="article:modified_time" content="2026-12-02">
+<meta property="article:modified_time" content="2026-12-04">
 <script type="application/ld+json">{
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "Hourly vs. salary job offers",
- "description": "Compare an hourly offer with a salary. Enter the rate, paid hours, and paid weeks to see annual base pay and the hourly rate that matches the salary.",
+ "headline": "Hourly to salary calculator",
+ "description": "Convert hourly pay to annual salary before taxes. Enter your hourly rate, paid hours per week, and paid weeks per year. Compare a salary offer if you have one.",
  "image": [
   "https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/which-offer-pays-more-720.jpg",
   "https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/compare-pay-and-time-off-720.jpg"
  ],
  "datePublished": "2026-12-02",
- "dateModified": "2026-12-02",
+ "dateModified": "2026-12-04",
  "inLanguage": "en-US",
  "author": {
   "@type": "Organization",
@@ -57,8 +57,7 @@
   "name": "Neuhaus Apps",
   "url": "https://neuhausapps.com/"
  },
- "mainEntityOfPage": "https://neuhausapps.com/swiftshift/guides/compare-hourly-and-salary-job-offers/",
- "wordCount": 751
+ "mainEntityOfPage": "https://neuhausapps.com/swiftshift/guides/compare-hourly-and-salary-job-offers/"
 }</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -79,12 +78,13 @@
   {
    "@type": "ListItem",
    "position": 3,
-   "name": "Hourly vs. salary job offers",
+   "name": "Hourly to salary calculator",
    "item": "https://neuhausapps.com/swiftshift/guides/compare-hourly-and-salary-job-offers/"
   }
  ]
 }</script>
 
+<script defer src="/swiftshift/static/analytics.js?v=ga4"></script>
 </head>
 <body>
 <div class="workspace-ink" aria-hidden="true"></div>
@@ -101,19 +101,17 @@
 </header>
 <main id="main">
 <div class="wrap narrow">
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/swiftshift/">SwiftShift</a></li><li><a href="/swiftshift/guides/">Guides</a></li><li aria-current="page">Hourly vs. salary job offers</li></ol></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/swiftshift/">SwiftShift</a></li><li><a href="/swiftshift/guides/">Guides</a></li><li aria-current="page">Hourly to salary calculator</li></ol></nav>
 <article class="article">
 <header>
-<h1>Hourly vs. salary job offers</h1>
-<p class="meta">Updated <time datetime="2026-12-02">December 2, 2026</time> · About 3 min read · Neuhaus Apps</p>
+<h1>Hourly to salary calculator</h1>
+<p class="meta">Updated <time datetime="2026-12-04">December 4, 2026</time> · About 3 min read · Neuhaus Apps</p>
 </header>
-<div class="answer">
-  <p>Turn the hourly offer into annual base pay: hourly rate × paid hours per week × paid weeks per year. At $34 an hour, 40 paid hours a week and 50 paid weeks, that is $68,000 before taxes, or $2,000 less than a $70,000 salary. With 52 paid weeks, the same rate gives $70,720, which is $720 more. The paid-week assumption decides which offer looks bigger, so write it next to every number.</p>
-</div>
+<p class="lede">See what an hourly rate adds up to in a year, before taxes. If you have a salary offer, you can compare it here, too.</p>
 
 <section class="pay-calculator" aria-labelledby="pay-calculator-title" hidden>
-  <h2 id="pay-calculator-title">Hourly vs. salary calculator</h2>
-  <p>Enter both offers in U.S. dollars. Use the hourly offer’s paid hours and paid weeks, including paid leave covered by that rate.</p>
+  <h2 id="pay-calculator-title">Calculate annual pay</h2>
+  <p>Use paid hours and weeks, including any holidays and leave you’re paid for.</p>
   <form id="pay-calculator" autocomplete="off">
     <div class="pay-calculator-fields">
       <label for="calc-rate">Hourly rate ($)
@@ -123,20 +121,28 @@
         <input id="calc-hours" type="number" min="0.01" max="168" step="0.01" value="40" inputmode="decimal" required>
       </label>
       <label for="calc-weeks">Paid weeks per year
-        <input id="calc-weeks" type="number" min="0.01" max="53" step="0.01" value="50" inputmode="decimal" required>
-      </label>
-      <label for="calc-salary">Annual salary ($)
-        <input id="calc-salary" type="number" min="0" max="10000000000" step="0.01" value="70000" inputmode="decimal" required>
+        <input id="calc-weeks" type="number" min="0.01" max="53" step="0.01" value="52" inputmode="decimal" required>
       </label>
     </div>
-    <button type="submit">Compare base pay</button>
-    <output id="pay-calculator-result" for="calc-rate calc-hours calc-weeks calc-salary" aria-live="polite" aria-atomic="true"></output>
+    <details class="pay-salary-option">
+      <summary>Compare with a salary offer</summary>
+      <label for="calc-salary">Annual salary ($)
+        <input id="calc-salary" type="number" min="0" max="10000000000" step="0.01" placeholder="70000" inputmode="decimal">
+      </label>
+    </details>
+    <button type="submit">Calculate annual pay</button>
+    <output id="pay-calculator-result" for="calc-rate calc-hours calc-weeks calc-salary" aria-live="polite" aria-atomic="true" hidden>
+      <span>Annual base pay before taxes</span>
+      <strong data-annual></strong>
+      <span data-comparison></span>
+    </output>
   </form>
   <p class="note">The estimate covers base pay before tax. Compare overtime, benefits, commute costs, and the hours you actually expect to work separately.</p>
 </section>
 
-<h2 id="formula">The formula for comparing hourly pay with a salary</h2>
-<p>A salary is already an annual number. An hourly rate is not, so you have to supply two assumptions before the offers can sit side by side:</p>
+<h2 id="formula">How to convert hourly pay to annual salary</h2>
+<p><strong>Annual salary = hourly rate × paid hours per week × paid weeks per year.</strong> At $34 an hour, 40 paid hours a week and 52 paid weeks, that comes to $70,720 before taxes. With 50 paid weeks, it comes to $68,000.</p>
+<p>Use the schedule the employer actually pays for:</p>
 <ul>
   <li><strong>Paid hours per week.</strong> Use the hours in the offer letter, not the hours you hope to get.</li>
   <li><strong>Paid weeks per year.</strong> Fifty-two only if every week, including holidays and time off, is paid.</li>
@@ -202,6 +208,10 @@
 
 <section class="faq" aria-labelledby="faq-title">
   <h2 id="faq-title">Questions about hourly and salary offers</h2>
+  <details>
+    <summary>How much is $25 an hour per year?</summary>
+    <div><p>At 40 paid hours a week and 52 paid weeks, $25 an hour is $52,000 a year before taxes. At 50 paid weeks, it is $50,000.</p></div>
+  </details>
   <details>
     <summary>How many paid weeks should I use for an hourly job?</summary>
     <div><p>Use what the employer confirms. Use 52 only if holidays and time off are paid; use fewer if some weeks are unpaid. If you are unsure, calculate both and label each result with its assumption.</p></div>
