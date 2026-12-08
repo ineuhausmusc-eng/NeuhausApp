@@ -18,8 +18,8 @@
   <meta name="theme-color" content="#0c0c10">
   <link rel="preload" href="assets/fonts/dorsa-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/animated-home/home.css">
-<script src="assets/animated-home/home.js" defer></script>
+<link rel="stylesheet" href="assets/animated-home/home-studio.css">
+<script src="assets/animated-home/home-studio.js" defer></script>
 </head>
 <body id="top" class="nh">
 <div class="nh-root">
@@ -63,10 +63,6 @@
         <a class="hero-icon theme-dot" href="#currently-working-on" data-select="3"><span class="icon-drift"><span class="icon-body"><span class="icon-floor"></span><span class="icon-face"><img src="assets/img/apps/dot-physical.webp" width="512" height="512" alt=""></span></span></span><span class="icon-label"><span class="icon-name">DOT Physical</span><span class="icon-meta">In development</span></span></a>
       </nav>
 
-      <div class="motion-row" hidden>
-        <button class="motion-toggle" type="button" data-motion-toggle aria-controls="hero-phrases" hidden><svg class="mt-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg><svg class="mt-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z"/></svg><span class="mt-label">Pause motion</span></button>
-        <span class="segments" aria-hidden="true"><span class="seg theme-swift is-active"><i></i></span><span class="seg theme-orderless"><i></i></span><span class="seg theme-prayer"><i></i></span><span class="seg theme-dot"><i></i></span></span>
-      </div>
     </div>
   </section>
 
@@ -85,14 +81,34 @@
         <h2 class="display" id="uses-title">See what each app can do.</h2>
       </div>
       <div class="bento">
-        <article class="story story-swift theme-swift">
-          <div class="story-copy">
-            <p class="story-app"><img src="assets/img/apps/swiftshift-app-icon.png" width="28" height="28" alt="">SwiftShift Job Compare</p>
-            <h3>What’s the offer worth after the commute?</h3>
-            <p>Put hourly and salaried offers on one annual basis, then count parking, tolls, and commute time before you decide.</p>
-            <a class="story-link" href="#app-swift" data-select="0">See SwiftShift <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <article class="swift-feature theme-swift" id="swiftshift-sample" aria-labelledby="swift-feature-title">
+          <div class="swift-feature__heading">
+            <p class="swift-feature__app"><img src="assets/img/apps/swiftshift-app-icon.png" width="32" height="32" alt="">SwiftShift Job Compare</p>
+            <h3 id="swift-feature-title">What’s the offer worth <em>after the commute?</em></h3>
           </div>
-          <figure class="story-art art-phone"><img src="assets/animated-home/swiftshift-screen.webp" width="525" height="1069" alt="SwiftShift’s AI Compare+ screen with options to test a counteroffer, find break-even pay, and build a comparison report." loading="lazy"></figure>
+          <figure class="swift-feature__demo">
+            <video class="swift-feature__video" data-swift-sample
+              src="assets/animated-home/swiftshift-ai-conversation.mp4"
+              poster="assets/animated-home/swiftshift-ai-conversation.webp"
+              width="600" height="1226" preload="none" muted playsinline
+              aria-label="A sample Ask AI Compare+ conversation recorded in SwiftShift"
+              aria-describedby="swift-feature-caption"></video>
+            <figcaption id="swift-feature-caption">Sample conversation recorded in SwiftShift</figcaption>
+          </figure>
+          <div class="swift-feature__notes">
+            <span class="swift-feature__rule" aria-hidden="true"></span>
+            <h4>Ask AI Compare+</h4>
+            <p>Ask what changes when an offer comes with a longer commute or different paid time off. SwiftShift compares the sample offers and shows the annual difference.</p>
+            <div class="swift-feature__actions">
+              <button class="swift-feature__replay" type="button" data-swift-replay hidden>Play sample</button>
+              <a class="story-link" href="#app-swift" data-select="0">Explore SwiftShift <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            </div>
+            <details class="swift-feature__transcript">
+              <summary>Read the sample conversation</summary>
+              <p><strong>Question</strong> If Meridian Health matches $49 an hour, does it tie Northline Medical after commute costs and paid time off?</p>
+              <p><strong>SwiftShift</strong> No. Meridian’s revised recurring value is $89,903 versus Northline’s $91,156, a $1,253 annual gap after modeled commute costs and PTO.</p>
+            </details>
+          </div>
         </article>
 
         <article class="story story-orderless theme-orderless">
@@ -227,7 +243,7 @@
 
   <section class="studio-wrap" id="about" aria-labelledby="about-title">
     <div class="frame studio">
-      <div class="studio-photo"><img src="assets/ian-front.webp" width="1000" height="838" alt="Ian Neuhaus" loading="lazy"></div>
+      <div class="studio-photo"><img src="assets/animated-home/neuhaus-glass-portrait.webp" width="1440" height="960" alt="Black-and-white portrait of Ian Neuhaus in a black turtleneck behind penthouse glass, with the city skyline visible" loading="lazy" decoding="async"></div>
       <div class="studio-copy">
         <p class="kicker">The studio</p>
         <h2 class="display" id="about-title">About the studio.</h2>
