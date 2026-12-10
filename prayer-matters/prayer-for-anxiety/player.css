@@ -1,0 +1,43 @@
+.session { max-width: 1100px; padding-block: clamp(1rem, 4vw, 3rem) 4rem; }
+.record {
+  display: grid;
+  grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr);
+  align-items: center;
+  background: #21192e;
+  color: #fffaf3;
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+.cover { width: 100%; height: 100%; object-fit: cover; }
+.player { padding: clamp(1.4rem, 4vw, 3.4rem); }
+.player .eyebrow, .player h1 em { color: #dec6f0; }
+.player h1 { font-size: clamp(3.15rem, 6.2vw, 6rem); margin: .65rem 0 .8rem; }
+.reference { color: #e5d8ef; font-size: .91rem; }
+.reference span { margin-inline: .3em; }
+.invitation { margin: 1.1rem 0 1.35rem; max-width: 41ch; }
+.player audio { display: block; width: 100%; min-width: 0; }
+.player-links { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
+.player-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: .82rem; color: #e6daeb; }
+.download {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: clamp(1.4rem, 3vw, 2.5rem) .25rem;
+  border-bottom: 1px solid var(--line);
+}
+.download h2, .margin-note h2 { font-size: clamp(2.1rem, 3.3vw, 3rem); }
+.download p { margin-top: .6rem; color: var(--muted); }
+.download .store-buttons { margin: 0; }
+.written { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(1rem, 4vw, 4rem); padding-block: clamp(2.4rem, 5vw, 5rem) 0; }
+.margin-note h2 { margin: .6rem 0 1rem; }
+.margin-note > p:last-child { color: var(--muted); font-size: .9rem; }
+.prayer-text { max-width: 58ch; }
+.prayer-text > p { font-family: Georgia, serif; font-size: 1.12rem; line-height: 1.75; margin-bottom: 1rem; }
+.reflection { margin-top: 2rem; border-left: 3px solid #b39abf; padding-left: 1.2rem; }
+.reflection h3 { margin-bottom: .45rem; }
+@media (max-width: 780px) {
+  .record { display: block; }
+  .cover { height: clamp(8rem, 40vw, 15rem); object-position: 50% 43%; }
+  .player { padding: 1.25rem 1.35rem .7rem; }
+  .invitation { margin-block: .75rem .9rem; }
+  .written { grid-template-columns: 1fr; }
+  .download { align-items: flex-start; flex-direction: column; }
+}
