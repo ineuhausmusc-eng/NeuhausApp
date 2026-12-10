@@ -1,0 +1,47 @@
+#commute-cost-calculator { scroll-margin-top: 1rem; }
+#commute-cost-calculator h2 { margin-bottom: .6rem; }
+#commute-cost-form output { margin-top: 0; padding: 1rem; overflow-wrap: anywhere; }
+#commute-cost-form output > span { font-size: .95rem; line-height: 1.45; }
+#commute-cost-form output strong { display: block; line-height: 1.2; margin: .25rem 0 .5rem; }
+#commute-cost-form .cost-summary { margin-top: .65rem; }
+#commute-cost-form .compare-in-app {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  margin: .25rem 0 1rem;
+  text-align: center;
+}
+#commute-cost-form fieldset {
+  min-width: 0;
+  margin: 1rem 0;
+  padding: .65rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+}
+#commute-cost-form legend { padding: 0 .6rem 0 0; font-weight: 700; }
+#commute-cost-form .field-help { margin: .3rem 0 0; color: var(--text-2); font-size: .9rem; }
+#commute-cost-form .baseline-toggle { display: flex; align-items: center; gap: .6rem; min-height: 44px; }
+#commute-cost-form .baseline-toggle input { width: 22px; min-height: 22px; height: 22px; flex: none; }
+#commute-cost-form .pay-calculator-fields input { min-width: 0; }
+@media (max-width: 600px) {
+  #commute-cost-calculator { margin-top: 1rem; }
+  #commute-cost-form .pay-calculator-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #commute-cost-form .pay-calculator-fields label { grid-template-rows: 1fr auto; font-size: .9rem; line-height: 1.3; }
+  #commute-cost-form input { font-size: 16px; }
+}
+#commute-cost-form .cost-summary { padding-top: .7rem; border-top: 1px solid var(--line-strong); }
+#commute-cost-form .cost-summary[hidden] { display: none; }
+#commute-cost-form .cost-caption { display: block; margin-bottom: .35rem; font-weight: 650; }
+#commute-cost-form .cost-units { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#commute-cost-form .cost-units > span { min-width: 0; padding-inline: .2rem; }
+#commute-cost-form .cost-units > span + span { border-inline-start: 1px solid var(--line-strong); }
+#commute-cost-form .cost-units b { display: block; font-variant-numeric: tabular-nums; }
+#commute-cost-form .cost-units span span { font-size: .8rem; }
+#commute-cost-form [data-time] { margin-top: .55rem; color: var(--text-2); }
+@media (max-width: 360px) {
+  .site-header .wrap { padding-inline: 10px; }
+  .site-header .brand .wordmark { width: 90px; }
+  .site-header .nav a { padding-inline: 8px; }
+}
