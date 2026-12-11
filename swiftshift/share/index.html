@@ -60,8 +60,14 @@
   <main>
     <h1>SwiftShift Job Compare</h1>
     <p>Compare job offers by pay, work hours, time off, and commute, and ask AI Compare+ about your options.</p>
-    <a href="https://apps.apple.com/app/id6796545269">Download on the App Store</a>
+    <a id="app-store" href="https://apps.apple.com/app/id6796545269">Download on the App Store</a>
     <img src="ask-ai-compare.png" width="860" height="1428" alt="Ask AI Compare+ finds 36 more hours of paid leave in a sample job offer comparison.">
   </main>
+  <script>
+    // Keep preview metadata available to link crawlers. Hand a visible iPhone page to the App Store.
+    if (/iPhone|iPod/.test(navigator.userAgent) && document.visibilityState === 'visible') {
+      window.location.replace(document.getElementById('app-store').href);
+    }
+  </script>
 </body>
 </html>
