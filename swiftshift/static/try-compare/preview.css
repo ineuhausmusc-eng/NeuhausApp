@@ -152,9 +152,9 @@
  .hero:has(.ss-demo) .hero-copy {display:contents;}
  .hero:has(.ss-demo) .app-id {display:none;}
  .hero:has(.ss-demo) h1 {order:0;font-size:clamp(1.9rem,7.2vw,3rem);max-width:18ch;margin:0;}
- .hero .ss-demo {order:1;}
- .hero:has(.ss-demo) .lede {order:2;margin:0 auto;}
- .hero:has(.ss-demo) .cta-row {order:3;margin:0 auto;}
+ .hero:has(.ss-demo) .lede {order:1;margin:0 auto;}
+ .hero:has(.ss-demo) .cta-row {order:2;margin:0 auto;}
+ .hero .ss-demo {order:3;}
 }
 @media(max-width:370px){.ss-glass{padding:14px 9px 9px;min-height:465px}.ss-step{padding-inline:0}.ss-fields{padding:8px;}.ss-step label{font-size:.8rem;}}
 @media(prefers-reduced-motion:reduce){.ss-panel{animation:none;}}

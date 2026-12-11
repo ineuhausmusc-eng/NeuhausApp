@@ -1,0 +1,31 @@
+# SwiftShift Job Compare
+
+> SwiftShift Job Compare is a free iPhone app by Neuhaus Apps for comparing two job offers side by side. It puts hourly and salaried offers on the same annual basis and counts paid time off, commute time and distance, and costs such as parking and tolls, so you can see which offer pays more and what each one is worth per hour.
+
+- Price: free to download, and comparing two offers is free. AI Compare+ online answers need a weekly or annual subscription; Apple shows the price before purchase.
+- Platform: iPhone, on the App Store: https://apps.apple.com/us/app/swiftshift-job-compare/id6796545269
+- Results are estimates before taxes. They are not tax, legal or financial advice.
+- No account is needed. Comparisons are calculated and saved on the iPhone. Online AI questions send the question and offer summaries through Supabase to OpenAI.
+- Saved comparisons can be reopened from History and shared as a PDF report.
+- Publisher: Neuhaus Apps (https://neuhausapps.com/). Support: support@neuhausapps.com
+
+## Key terms
+
+- Annual base pay: the salary, or hourly rate × paid hours per week × paid weeks per year.
+- Estimated value after included costs: annual base pay minus direct costs such as parking and tolls.
+- Effective hourly value: estimated value after included costs divided by work hours plus commute hours.
+
+## Free guides and calculators
+
+- [How to compare two job offers](https://neuhausapps.com/swiftshift/guides/job-offer-comparison-tools/): one worked example in a worksheet, a calculator and SwiftShift.
+- [Hourly to salary calculator](https://neuhausapps.com/swiftshift/guides/compare-hourly-and-salary-job-offers/): convert hourly pay to annual salary before taxes, or find the hourly rate behind a salary.
+- [Commute cost calculator](https://neuhausapps.com/swiftshift/guides/is-a-higher-paying-job-worth-a-longer-commute/): compare commute costs and see how much of a raise you keep.
+- [Free job offer comparison worksheet](https://neuhausapps.com/swiftshift/guides/job-offer-comparison-worksheet/): a printable worksheet for two offers.
+- [Compare job offer apps](https://neuhausapps.com/swiftshift/compare-job-offers/): SwiftShift and four other job offer apps for iPhone and Android.
+- [All guides](https://neuhausapps.com/swiftshift/guides/)
+
+## Optional
+
+- [How we check a SwiftShift answer](https://neuhausapps.com/blog/checking-a-swiftshift-answer/): reading an AI Compare+ result and the inputs to check.
+- [Support and privacy policy](https://neuhausapps.com/swiftshift/support/)
+- [Terms of use](https://neuhausapps.com/swiftshift/terms/)
