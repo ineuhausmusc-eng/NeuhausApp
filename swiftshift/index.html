@@ -34,40 +34,120 @@
 <meta name="twitter:image:alt" content="SwiftShift 1.1.1 App Store screenshot showing a comparison report for two job offers.">
 <script type="application/ld+json">{
  "@context": "https://schema.org",
- "@type": "SoftwareApplication",
- "name": "SwiftShift Job Compare",
- "operatingSystem": "iOS",
- "applicationCategory": "BusinessApplication",
- "softwareVersion": "1.1.1",
- "description": "Compare pay, hours, paid time off, commuting, save job comparisons in History, and share results as a PDF.",
- "url": "https://neuhausapps.com/swiftshift/",
- "downloadUrl": "https://apps.apple.com/us/app/swiftshift-job-compare/id6796545269",
- "installUrl": "https://apps.apple.com/us/app/swiftshift-job-compare/id6796545269",
- "image": "https://neuhausapps.com/swiftshift/static/icons/swiftshift-app-icon-1024.png",
- "screenshot": [
-  "https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/which-offer-pays-more-720.jpg",
-  "https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/compare-two-job-offers-720.jpg",
-  "https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/two-jobs-side-by-side-720.jpg",
-  "https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/factor-in-commute-time-720.jpg",
-  "https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/ask-ai-about-your-offers-720.jpg",
-  "https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/compare-pay-and-time-off-720.jpg",
-  "https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/more-time-at-home-720.jpg",
-  "https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/speak-your-next-question-720.jpg",
-  "https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/know-your-hourly-pay-720.jpg"
- ],
- "offers": {
-  "@type": "Offer",
-  "price": "0",
-  "priceCurrency": "USD"
- },
- "publisher": {
-  "@type": "Organization",
-  "name": "Neuhaus Apps",
-  "url": "https://neuhausapps.com/"
- }
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://neuhausapps.com/#organization",
+   "name": "Neuhaus Apps",
+   "url": "https://neuhausapps.com/",
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "support@neuhausapps.com",
+    "url": "https://neuhausapps.com/swiftshift/support/"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://neuhausapps.com/swiftshift/#app",
+   "name": "SwiftShift Job Compare",
+   "operatingSystem": "iOS",
+   "applicationCategory": "BusinessApplication",
+   "softwareVersion": "1.1.1",
+   "description": "Compare pay, hours, paid time off, commuting, save job comparisons in History, and share results as a PDF.",
+   "url": "https://neuhausapps.com/swiftshift/",
+   "downloadUrl": "https://apps.apple.com/us/app/swiftshift-job-compare/id6796545269",
+   "installUrl": "https://apps.apple.com/us/app/swiftshift-job-compare/id6796545269",
+   "image": "https://neuhausapps.com/swiftshift/static/icons/swiftshift-app-icon-1024.png",
+   "screenshot": [
+    "https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/which-offer-pays-more-720.jpg",
+    "https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/compare-two-job-offers-720.jpg",
+    "https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/two-jobs-side-by-side-720.jpg",
+    "https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/factor-in-commute-time-720.jpg",
+    "https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/ask-ai-about-your-offers-720.jpg",
+    "https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/compare-pay-and-time-off-720.jpg",
+    "https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/more-time-at-home-720.jpg",
+    "https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/speak-your-next-question-720.jpg",
+    "https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/know-your-hourly-pay-720.jpg"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://neuhausapps.com/#organization"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://neuhausapps.com/swiftshift/#faq",
+   "about": {
+    "@id": "https://neuhausapps.com/swiftshift/#app"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is SwiftShift free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "SwiftShift Job Compare is free to download from the App Store, and comparing two job offers is free. AI Compare+ online answers need a weekly or annual subscription. Apple shows the price before you confirm."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does SwiftShift compare?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Hourly or annual pay, paid hours and weeks, paid time off, commute time and distance, and costs such as parking and tolls. You can also use your current job as one side of the comparison."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is effective hourly value?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is an offer’s estimated value after included costs, divided by work hours plus commute hours. In the hybrid example above, that works out to $31.20 an hour."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are the results before or after taxes?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Before taxes. SwiftShift’s estimates are for personal planning and are not tax, legal or financial advice."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need an account, and where are my comparisons saved?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No account is needed. SwiftShift calculates results on your iPhone and saves comparisons there. If you ask an online AI question, SwiftShift sends your question, offer summaries, and up to three recent question-and-answer pairs through Supabase to OpenAI. Read the privacy policy for details."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I save or share a comparison?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Reopen saved comparisons from History, or share the comparison report as a PDF."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which devices does SwiftShift work on?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "SwiftShift is available for iPhone on the App Store."
+     }
+    }
+   ]
+  }
+ ]
 }</script>
 
-<link rel="stylesheet" href="/swiftshift/static/try-compare/preview.css?v=prism">
+<link rel="stylesheet" href="/swiftshift/static/try-compare/preview.css?v=hero-cta">
 <script type="module" src="/swiftshift/static/try-compare/preview.js?v=prism"></script>
 <script defer src="/swiftshift/static/analytics.js?v=ga4"></script>
 <link rel="stylesheet" href="/swiftshift/static/landing/windows.css?v=workspace-guide">
@@ -361,6 +441,40 @@
   </div>
 </section>
 
+
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap narrow">
+    <h2 class="ss-workspace-title" id="faq-title">SwiftShift questions</h2>
+    <details>
+      <summary>Is SwiftShift free?</summary>
+      <div><p>SwiftShift Job Compare is free to download from the App Store, and comparing two job offers is free. AI Compare+ online answers need a weekly or annual subscription. Apple shows the price before you confirm.</p></div>
+    </details>
+    <details>
+      <summary>What does SwiftShift compare?</summary>
+      <div><p>Hourly or annual pay, paid hours and weeks, paid time off, commute time and distance, and costs such as parking and tolls. You can also use your current job as one side of the comparison.</p></div>
+    </details>
+    <details>
+      <summary>What is effective hourly value?</summary>
+      <div><p>It is an offer’s estimated value after included costs, divided by work hours plus commute hours. In the hybrid example above, that works out to $31.20 an hour.</p></div>
+    </details>
+    <details>
+      <summary>Are the results before or after taxes?</summary>
+      <div><p>Before taxes. SwiftShift’s estimates are for personal planning and are not tax, legal or financial advice.</p></div>
+    </details>
+    <details>
+      <summary>Do I need an account, and where are my comparisons saved?</summary>
+      <div><p>No account is needed. SwiftShift calculates results on your iPhone and saves comparisons there. If you ask an online AI question, SwiftShift sends your question, offer summaries, and up to three recent question-and-answer pairs through Supabase to OpenAI. Read the <a href="/swiftshift/support/#information-we-collect">privacy policy</a> for details.</p></div>
+    </details>
+    <details>
+      <summary>Can I save or share a comparison?</summary>
+      <div><p>Yes. Reopen saved comparisons from History, or share the comparison report as a PDF.</p></div>
+    </details>
+    <details>
+      <summary>Which devices does SwiftShift work on?</summary>
+      <div><p>SwiftShift is available for iPhone on the App Store.</p></div>
+    </details>
+  </div>
+</section>
 
 <section class="final" aria-labelledby="final-title">
   <div class="wrap narrow">
