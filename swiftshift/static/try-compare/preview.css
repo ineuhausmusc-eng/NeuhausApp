@@ -157,4 +157,9 @@
  .hero .ss-demo {order:3;}
 }
 @media(max-width:370px){.ss-glass{padding:14px 9px 9px;min-height:465px}.ss-step{padding-inline:0}.ss-fields{padding:8px;}.ss-step label{font-size:.8rem;}}
+@media (max-width: 360px) {
+ .site-header .wrap { flex-wrap: wrap; gap: 4px 6px; padding-inline: 12px; }
+ .site-header .brand .wordmark { width: 100px; }
+ .site-header .nav .nav-cta { padding-inline: 8px; margin-left: 0; }
+}
 @media(prefers-reduced-motion:reduce){.ss-panel{animation:none;}}

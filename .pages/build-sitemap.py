@@ -3,6 +3,7 @@
 import argparse
 import json
 import re
+from datetime import date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote
@@ -31,7 +32,9 @@ class PageMetadata(HTMLParser):
         if tag != "meta":
             return
         if (fields.get("property") or "").lower().strip() == "article:modified_time":
-            self.dates.append((fields.get("content") or "").strip())
+            modified = iso_day(fields.get("content"))
+            if modified:
+                self.dates.append(modified)
         if (fields.get("http-equiv") or "").lower().strip() == "refresh":
             self.excluded = True
         if (fields.get("name") or "").lower().strip() in {"robots", "googlebot"}:
@@ -54,11 +57,26 @@ class PageMetadata(HTMLParser):
 
     def last_modified(self):
         """The newest valid article date the page declares, as YYYY-MM-DD, or None."""
-        dates = [d[:10] for d in self.dates if re.fullmatch(r"\d{4}-\d{2}-\d{2}(?:T[\d:.]+(?:Z|[+-]\d{2}:\d{2})?)?", d)]
-        return max(dates, default=None)
+        return max(self.dates, default=None)
 
 
 ARTICLE_TYPES = {"Article", "BlogPosting", "NewsArticle", "TechArticle", "WebPage"}
+
+
+def iso_day(value):
+    if not isinstance(value, str):
+        return None
+    value = value.strip()
+    day, separator, _ = value.partition("T")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+        return None
+    try:
+        date.fromisoformat(day)
+        if separator and datetime.fromisoformat(value.replace("Z", "+00:00")).tzinfo is None:
+            return None
+    except ValueError:
+        return None
+    return day
 
 
 def article_dates(data):
@@ -70,11 +88,11 @@ def article_dates(data):
         if "@graph" in data:
             yield from article_dates(data["@graph"])
         types = data.get("@type")
-        types = set(types) if isinstance(types, list) else {types}
-        if types & ARTICLE_TYPES:
-            date = data.get("dateModified") or data.get("datePublished")
-            if isinstance(date, str):
-                yield date.strip()
+        types = types if isinstance(types, list) else [types]
+        if any(isinstance(kind, str) and kind in ARTICLE_TYPES for kind in types):
+            day = iso_day(data.get("dateModified")) or iso_day(data.get("datePublished"))
+            if day:
+                yield day
 
 
 def canonical_pages(site, origin):
