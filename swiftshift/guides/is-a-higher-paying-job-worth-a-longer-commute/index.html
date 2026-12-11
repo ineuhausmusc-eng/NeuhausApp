@@ -22,29 +22,28 @@
 <meta property="og:title" content="Commute Cost Calculator for Job Offers | SwiftShift">
 <meta property="og:description" content="Compare your current and new commute costs to see how much of an annual raise you keep before taxes.">
 <meta property="og:url" content="https://neuhausapps.com/swiftshift/guides/is-a-higher-paying-job-worth-a-longer-commute/">
-<meta property="og:image" content="https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/which-offer-pays-more-720.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="720">
-<meta property="og:image:height" content="1565">
-<meta property="og:image:alt" content="SwiftShift 1.1.1 App Store screenshot showing a comparison report for two job offers.">
+<meta property="og:image" content="https://neuhausapps.com/swiftshift/static/editorial/commute-result-mobile.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="676">
+<meta property="og:image:height" content="708">
+<meta property="og:image:alt" content="SwiftShift’s mobile commute calculator shows $1,192 of a $4,000 raise remaining before taxes.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Commute Cost Calculator for Job Offers | SwiftShift">
 <meta name="twitter:description" content="Compare your current and new commute costs to see how much of an annual raise you keep before taxes.">
-<meta name="twitter:image" content="https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/which-offer-pays-more-720.jpg">
-<meta name="twitter:image:alt" content="SwiftShift 1.1.1 App Store screenshot showing a comparison report for two job offers.">
+<meta name="twitter:image" content="https://neuhausapps.com/swiftshift/static/editorial/commute-result-mobile.webp">
+<meta name="twitter:image:alt" content="SwiftShift’s mobile commute calculator shows $1,192 of a $4,000 raise remaining before taxes.">
 <meta property="article:published_time" content="2026-12-02">
-<meta property="article:modified_time" content="2026-12-10">
+<meta property="article:modified_time" content="2026-12-11">
 <script type="application/ld+json">{
  "@context": "https://schema.org",
  "@type": "Article",
  "headline": "Commute cost calculator for job offers",
  "description": "Compare your current and new commute costs to see how much of an annual raise you keep before taxes.",
  "image": [
-  "https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/which-offer-pays-more-720.jpg",
-  "https://neuhausapps.com/swiftshift/static/live/app-store-1.1.1/factor-in-commute-time-720.jpg"
+  "https://neuhausapps.com/swiftshift/static/editorial/commute-result-mobile.webp"
  ],
  "datePublished": "2026-12-02",
- "dateModified": "2026-12-10",
+ "dateModified": "2026-12-11",
  "inLanguage": "en-US",
  "author": {
   "@type": "Organization",
@@ -85,7 +84,7 @@
 
 <script defer src="/swiftshift/static/analytics.js?v=ga4"></script>
 <link rel="stylesheet" href="/swiftshift/static/landing/windows.css?v=workspace-guide">
-<link rel="stylesheet" href="/swiftshift/static/commute-cost-calculator.css?v=raise1">
+<link rel="stylesheet" href="/swiftshift/static/commute-cost-calculator.css?v=mobile1">
 <script type="module" src="/swiftshift/static/commute-cost-calculator.js?v=raise1"></script>
 </head>
 <body class="ss-marketing">
@@ -104,14 +103,14 @@
 <main id="main">
 <div class="wrap narrow">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/swiftshift/">SwiftShift</a></li><li><a href="/swiftshift/guides/">Guides</a></li><li aria-current="page">Commute cost calculator</li></ol></nav>
-<article class="article">
+<article class="article commute-guide">
 <header>
 <h1>Commute cost calculator</h1>
-<p class="lede">See how much of a raise you keep after the drive to work.</p>
-<p class="meta">Updated <time datetime="2026-12-10">December 10, 2026</time> · About 3 min read · Neuhaus Apps</p>
+<p class="lede">Factor in mileage, parking and tolls before you compare two job offers.</p>
+<p class="meta">Updated <time datetime="2026-12-11">December 11, 2026</time> · About 3 min read · Neuhaus Apps</p>
 </header>
 <section class="pay-calculator" id="commute-cost-calculator" aria-labelledby="commute-cost-title">
-  <h2 id="commute-cost-title">Your raise after commuting</h2>
+  <h2 id="commute-cost-title">How much of your raise will you keep?</h2>
   <form id="commute-cost-form" autocomplete="off" hidden>
     <output id="commute-result" tabindex="-1" aria-live="polite" aria-atomic="true">
       <span data-label></span>
@@ -127,12 +126,16 @@
       </span>
       <span data-time></span>
     </output>
-    <a class="compare-in-app" href="https://apps.apple.com/us/app/swiftshift-job-compare/id6796545269" data-app-store="commute_result">Compare both offers in SwiftShift <span aria-hidden="true">↗</span></a>
-
-    <label class="raise-field">Annual raise before taxes ($)
-      <input name="raise" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" value="4000" aria-describedby="raise-help">
-    </label>
-    <p id="raise-help" class="field-help">Edit the example raise, or clear it to see commute costs alone.</p>
+    <div class="commute-result-actions">
+      <a class="commute-edit" href="#commute-inputs">Edit your numbers <span aria-hidden="true">↓</span></a>
+      <a class="compare-in-app" href="https://apps.apple.com/us/app/swiftshift-job-compare/id6796545269" data-app-store="commute_result">Compare offers in SwiftShift <span aria-hidden="true">↗</span></a>
+    </div>
+    <div id="commute-inputs" tabindex="-1">
+      <label class="raise-field">Annual raise before taxes ($)
+        <input name="raise" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" value="4000" aria-describedby="raise-help">
+      </label>
+      <p id="raise-help" class="field-help">Clear the raise to see commute costs alone.</p>
+    </div>
     <fieldset id="new-commute">
       <legend>New job’s commute</legend>
       <div class="pay-calculator-fields">
@@ -166,7 +169,7 @@
   <figcaption>Count the days you actually commute when you estimate the yearly cost of parking and tolls.</figcaption>
 </figure>
 
-<h2 id="example">Worked example: a $70,000 remote job vs. a $74,000 onsite job</h2>
+<h2 id="example">A $70,000 remote job vs. a $74,000 onsite job</h2>
 <p>Both offers below use the same work schedule, so the only differences are pay and the commute. These are illustrative, before-tax numbers.</p>
 <ul>
   <li><strong>Work time for both:</strong> 2,000 work hours a year across 250 workdays.</li>
@@ -188,16 +191,13 @@
   </table>
 </div>
 
-<h2 id="reading-the-result">What the $500 difference means</h2>
+<h2 id="reading-the-result">Is $500 worth the extra drive?</h2>
 <p>On paper the onsite job pays $4,000 more. After $3,500 of travel costs, it is ahead by $500 a year, about $42 a month. To earn that $500, you spend 375 extra hours commuting, which is a little more than nine 40-hour weeks. Each of those hours returns about $1.33.</p>
 <p>That does not make the remote job the right choice. Some people value time in an office or a team they want to join, and some use a commute to read or decompress. The numbers tell you the price of those things so you can decide whether you would pay it.</p>
 
-<figure class="shot">
-  <picture>
-    <source type="image/webp" srcset="/swiftshift/static/live/app-store-1.1.1/factor-in-commute-time-360.webp 360w, /swiftshift/static/live/app-store-1.1.1/factor-in-commute-time-720.webp 720w" sizes="300px">
-    <img src="/swiftshift/static/live/app-store-1.1.1/factor-in-commute-time-720.jpg" width="720" height="1565" loading="lazy" decoding="async" alt="Current SwiftShift App Store screenshot explaining how commute time affects the value of an offer, with a clock illustration and a question about what your time is worth.">
-  </picture>
-  <figcaption>SwiftShift's current App Store listing highlights commute time as part of an offer comparison.</figcaption>
+<figure class="commute-result-shot">
+  <img src="/swiftshift/static/editorial/commute-result-mobile.webp" width="676" height="708" loading="lazy" decoding="async" alt="The calculator’s example shows $1,192 ahead before taxes, $2,808 in yearly commute costs, and 144 hours of travel.">
+  <figcaption>The calculator starts with a separate hybrid example. Three office days a week and a $4,000 raise leave $1,192 before taxes when the current commute costs $0.</figcaption>
 </figure>
 
 <h2 id="how-to-calculate">How to calculate the real cost of a longer commute</h2>
@@ -244,6 +244,7 @@
     <li><a href="/swiftshift/#what-it-compares">What SwiftShift compares: pay, paid time off and commuting</a></li>
     <li><a href="/swiftshift/#three-numbers">Annual base pay, estimated value and effective hourly value</a></li>
     <li><a href="/swiftshift/guides/">All job offer guides</a></li>
+    <li><a href="/blog/how-to-polish-a-mobile-app/">How we improved the commute calculator</a></li>
   </ul>
 </nav>
 </article>
