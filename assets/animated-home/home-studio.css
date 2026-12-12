@@ -229,6 +229,10 @@ body.nh{margin:0}
 .nh .nh-card__actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
 .nh .nh-badge{min-height:44px;display:flex;align-items:center;border-radius:9px}
 .nh .nh-badge img{height:40px;width:auto}
+.nh :is(.theme-prayer,.theme-swift) .nh-card__actions{justify-content:center;gap:12px;margin:0 0 18px}
+.nh .story-prayer .nh-card__actions{margin:8px 0 0}
+.nh .theme-prayer .nh-badge{flex:none}
+.nh .theme-prayer .nh-badge:hover{box-shadow:0 0 0 2px var(--tone)}
 .nh .nh-card__legal{display:flex;flex-wrap:wrap;gap:0 16px;color:var(--muted);margin-top:12px;font-size:12.5px}
 .nh .nh-card__legal a{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-color:#ffffff44;text-underline-offset:3px}
 .nh .nh-card__legal a:hover{color:var(--lilac)}
@@ -323,6 +327,7 @@ body.nh{margin:0}
   .nh .app-tabs{margin-bottom:19px}
   .nh .app-panel{grid-template-columns:1fr;gap:21px}
   .nh .app-art{grid-row:1}
+  .nh :is(#app-prayer,#app-swift) .app-art{grid-row:auto}
   .nh .art-image{min-height:340px}
   .nh .art-screen img{width:min(55%,170px)}
   .nh .art-photo .art-image img{width:min(94%,380px)}
