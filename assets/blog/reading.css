@@ -24,6 +24,8 @@
   .feature .cover-story{background:var(--nightfall);color:#fffaf4;display:grid;grid-template-columns:minmax(0,49fr) minmax(0,51fr);align-items:stretch;text-align:left;margin:0;padding:0}
   .feature .typeset{align-self:center;padding:clamp(40px,4.6vw,92px) 3.2vw clamp(40px,4.6vw,92px) max(6vw, (100vw - 1320px)/2);min-width:0}
   .feature .scene{display:block;width:100%;height:0;min-height:100%;object-fit:cover;align-self:center;margin:0;border:none;border-radius:0}
+  .feature .scene.cover-commute-routes{object-position:50% 39%}
+  .feature .scene.cover-weeknight-cook{object-position:50% 30%}
   .feature .cover-story h1{font:400 clamp(2.8rem,5.15vw,5.65rem)/1.03 var(--display);letter-spacing:-.04em;color:inherit;text-align:inherit;margin:20px 0;text-wrap:balance;overflow-wrap:anywhere}
   .feature:is(.daily,.journal) h1{font-size:clamp(3.4rem,6.4vw,7rem);letter-spacing:-.015em}
   .feature .cover-story em{color:var(--highlight);font-weight:inherit}

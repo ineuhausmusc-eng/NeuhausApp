@@ -63,6 +63,12 @@
   background: var(--wash);
   border-bottom: 1px solid var(--line);
 }
+.nh .blog-card img.cover-commute-routes {
+  object-position: 50% 39%;
+}
+.nh .blog-card img.cover-weeknight-cook {
+  object-position: 50% 30%;
+}
 .nh .blog-card__text {
   display: flex;
   flex: 1;
