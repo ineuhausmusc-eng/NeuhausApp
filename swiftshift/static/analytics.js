@@ -34,6 +34,7 @@
   if (location.origin !== 'https://neuhausapps.com' || !page.startsWith('/swiftshift/')) return;
 
   const storageKey = 'swiftshift-analytics-consent';
+  const calculatorKey = 'swiftshift-calculator-consent';
   const disableKey = `ga-disable-${measurementId}`;
   const panel = document.createElement('section');
   panel.id = 'analytics-choice';
@@ -42,7 +43,7 @@
   panel.setAttribute('aria-labelledby', 'analytics-choice-title');
   panel.innerHTML = `
     <h2 id="analytics-choice-title">Optional website analytics</h2>
-    <p>Help us see which SwiftShift pages people visit and which App Store links they use. <a href="/swiftshift/support/#website-analytics">Privacy details</a></p>
+    <p>Help us count visits, calculator uses and App Store clicks. Your numbers stay here. <a href="/swiftshift/support/#website-analytics">Privacy details</a></p>
     <div class="analytics-actions">
       <button type="button" data-analytics-choice="denied">Decline</button>
       <button type="button" data-analytics-choice="granted">Allow analytics</button>
@@ -56,11 +57,14 @@
   const footer = document.querySelector('.site-footer .wrap') || document.querySelector('footer');
   footer.append(settings);
   let choice;
+  let calculatorAllowed = false;
   let started = false;
   let openedFromSettings = false;
 
   try {
     choice = localStorage.getItem(storageKey);
+    // Keep earlier grants limited to page views and store clicks.
+    calculatorAllowed = choice === 'granted' && localStorage.getItem(calculatorKey) === 'granted';
   } catch {
     // The choice can still apply for this page when browser storage is blocked.
   }
@@ -107,8 +111,10 @@
   for (const button of panel.querySelectorAll('[data-analytics-choice]')) {
     button.addEventListener('click', () => {
       choice = button.dataset.analyticsChoice;
+      calculatorAllowed = choice === 'granted';
       try {
         localStorage.setItem(storageKey, choice);
+        localStorage.setItem(calculatorKey, choice);
       } catch {
         // Falling back to the current page's choice avoids a storage dependency.
       }
@@ -122,6 +128,33 @@
       }
     });
   }
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === calculatorKey && event.newValue !== 'granted') calculatorAllowed = false;
+    if (event.key !== null && event.key !== storageKey) return;
+    if (event.newValue === 'granted') return;
+    calculatorAllowed = false;
+    choice = event.newValue;
+    window[disableKey] = true;
+    if (started) gtag('consent', 'update', { analytics_storage: 'denied' });
+  });
+
+  const calculators = new Map([
+    ['pay-calculator', 'hourly_to_salary'],
+    ['salary-to-hourly-form', 'salary_to_hourly'],
+    ['commute-cost-form', 'commute_cost'],
+  ]);
+  // Only count explicit valid submissions handled by the calculators. The
+  // initial example and the live previews on input never fire this event.
+  document.addEventListener('submit', (event) => {
+    if (!calculatorAllowed || choice !== 'granted' || !event.isTrusted || !event.defaultPrevented) return;
+    const form = event.target;
+    const type = calculators.get(form.id);
+    if (!type || !form.matches(':valid') || !form.querySelector('output:not([hidden])')) return;
+    gtag('event', 'calculator_complete', {
+      calculator_type: type, page_path: page, send_to: measurementId,
+    });
+  });
 
   watchStoreLinks((parameters) => {
     if (choice === 'granted') {
