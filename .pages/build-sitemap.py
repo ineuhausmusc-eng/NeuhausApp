@@ -121,6 +121,39 @@ def write_sitemap(path, urls):
     tree.write(path, encoding="utf-8", xml_declaration=True)
 
 
+def legacy_addresses(site, origin):
+    # Pages deploys on a case-sensitive filesystem. Never overwrite the real
+    # document when previewing on a case-insensitive Mac.
+    for alias, route, label in (
+        ("prayer-matters.html", "/prayer-matters/", "Prayer Matters"),
+        ("orderless/terms/index.html", "/OrderLess/Terms/", "OrderLess Terms"),
+        ("orderless/privacy/index.html", "/OrderLess/Privacy/", "OrderLess Privacy"),
+    ):
+        destination = site / route.strip("/") / "index.html"
+        target = site / alias
+        if not destination.is_file():
+            raise SystemExit(f"Missing destination for {alias}")
+        if target.exists() and target.samefile(destination):
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        content = f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{label} | Neuhaus Apps</title>
+  <link rel="canonical" href="{origin}{route}">
+  <script>location.replace("{route}" + location.search + location.hash)</script>
+  <meta http-equiv="refresh" content="0; url={route}">
+</head>
+<body><p><a href="{route}">Continue to {label}</a></p></body>
+</html>
+"""
+        if target.exists() and target.read_text() != content:
+            raise SystemExit(f"Refusing to overwrite existing page at {alias}")
+        target.write_text(content, encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("artifact", type=Path)
@@ -130,6 +163,7 @@ def main():
     if not re.fullmatch(r"(?:[a-z0-9-]+\.)+[a-z0-9-]+", host):
         raise SystemExit("CNAME must contain the public host name.")
     origin = f"https://{host}"
+    legacy_addresses(site, origin)
     urls = list(canonical_pages(site, origin))
     if f"{origin}/" not in {url for url, _ in urls}:
         raise SystemExit("The artifact homepage must have an absolute self-canonical URL.")

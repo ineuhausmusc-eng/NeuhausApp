@@ -99,7 +99,7 @@ body.nh{margin:0}
 .nh .text-link .arrow{color:var(--accent)}
 
 /* Icons: the link (hit area) stays put; only the artwork inside drifts. */
-.nh .hero-stage{width:min(100%,840px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,3.4cqi,48px);margin-top:clamp(44px,5.4cqi,76px)}
+.nh .hero-stage{width:min(100%,630px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3.4cqi,48px);margin-top:clamp(44px,5.4cqi,76px)}
 .nh .hero-icon{display:grid;justify-items:center;grid-template-rows:auto 1fr;gap:28px;min-width:0;padding:12px 0 6px;border-radius:22px;--lift:0px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .nh .hero-icon:nth-child(1){--tilt:-8deg;--offset:12px;--depth:18px;--delay:60ms;--dur:6.4s;--phase:-1.3s}
 .nh .hero-icon:nth-child(2){--tilt:5deg;--offset:-12px;--depth:30px;--delay:130ms;--dur:7.2s;--phase:-4.1s}
@@ -148,7 +148,7 @@ body.nh{margin:0}
 
 /* ---------- Facts ---------- */
 .nh .facts-wrap{padding:0 0 clamp(28px,4cqi,48px)}
-.nh .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line)}
+.nh .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--line)}
 .nh .facts>div{display:grid;gap:2px;justify-items:center;text-align:center;padding:20px 12px}
 .nh .facts>div+div{border-left:1px solid var(--line)}
 .nh .facts dt{font-size:clamp(1.35rem,2.4cqi,2rem);font-weight:720;letter-spacing:-.05em;line-height:1.15}
@@ -168,9 +168,9 @@ body.nh{margin:0}
 .nh .story{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);min-height:430px;
   border:1px solid #ffffff14;border-radius:22px;overflow:hidden;
   background:radial-gradient(ellipse 80% 90% at 85% 100%,color-mix(in srgb,var(--wash) 78%,#16151b),#141419 70%)}
-.nh .story-orderless{grid-column:span 4}
+.nh .story-orderless{grid-column:span 6}
 .nh .story-dot{grid-column:span 4}
-.nh .story-prayer{grid-column:span 4;grid-template-columns:1fr;grid-template-rows:auto minmax(200px,1fr)}
+.nh .story-prayer{grid-column:span 6;grid-template-columns:1fr;grid-template-rows:auto minmax(200px,1fr)}
 .nh .story-orderless,.nh .story-dot{grid-template-columns:1fr;grid-template-rows:auto minmax(200px,1fr)}
 .nh .story-copy{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:28px 8px 26px 28px;min-width:0}
 .nh .story-orderless .story-copy,.nh .story-dot .story-copy,.nh .story-prayer .story-copy{padding-right:28px;padding-bottom:8px}
@@ -196,7 +196,7 @@ body.nh{margin:0}
 /* ---------- Collection ---------- */
 .nh .collection{padding:clamp(52px,6.4cqi,96px) 0 clamp(60px,7cqi,104px)}
 .nh .selector{position:relative;--picker-height:112px}
-.nh .app-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;align-content:start}
+.nh .app-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-content:start}
 .nh .app-tab{
   display:grid;justify-items:center;align-content:start;gap:8px;min-height:92px;padding:10px 4px 9px;
   cursor:pointer;text-align:center;border:1px solid transparent;border-radius:14px;transition:background-color .24s,border-color .24s
@@ -312,7 +312,7 @@ body.nh{margin:0}
 
 /* ---------- Medium ---------- */
 @container nh (max-width:980px){
-  .nh .story{grid-column:span 4}
+  .nh .story{grid-column:span 6}
   .nh .story-prayer{grid-template-columns:1fr;grid-template-rows:auto minmax(280px,1fr)}
   .nh .story-prayer .story-copy{padding-right:28px;padding-bottom:8px}
 }

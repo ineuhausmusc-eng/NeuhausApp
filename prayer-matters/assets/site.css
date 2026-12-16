@@ -206,6 +206,9 @@ nav a:hover, nav a[aria-current], .footer-links a:hover { text-decoration: under
 }
 .guides-section { padding-block: clamp(3.75rem, 6.75vw, 6.2rem); }
 .guides-index { min-height: 67vh; }
+@media (min-width: 781px) {
+  .guides-index .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .guides-index .lede { margin-top: 1rem; }
 .head-with-link {
   display: flex;
