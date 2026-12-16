@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d0d12">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src https://neuhaus-skills.ineuhaus-musc.workers.dev">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; style-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; img-src 'self'; font-src 'self'; connect-src https://neuhaus-skills.ineuhaus-musc.workers.dev">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>15 free Claude skills for mobile apps | Neuhaus Apps</title>
 <meta name="description" content="Check an App Store submission, plan onboarding or read a revenue report with Claude. Try the example prompts, then get all 15 skills in one ZIP.">
@@ -25,8 +25,8 @@
 <meta name="twitter:image" content="https://neuhausapps.com/assets/brand/neuhaus-apps-01a.png">
 <meta name="twitter:image:alt" content="Neuhaus Apps initials in ivory divided by a lilac line.">
 <link rel="icon" href="/assets/brand/neuhaus-icon.svg">
-<link rel="stylesheet" href="/skills/pack.css">
-<script src="/skills/request.js" defer></script>
+<link rel="stylesheet" href="/skills/pack.css?v=2">
+<script src="/skills/request.js?v=2" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "15 free Claude skills for mobile apps", "url": "https://neuhausapps.com/skills/", "mainEntity": {"@type": "ItemList", "numberOfItems": 15, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "App Store Review Checker", "url": "https://neuhausapps.com/skills/#app-store-review-checker"}, {"@type": "ListItem", "position": 2, "name": "App Store Keyword Finder", "url": "https://neuhausapps.com/skills/#app-store-keyword-finder"}, {"@type": "ListItem", "position": 3, "name": "App Store Screenshot Creator", "url": "https://neuhausapps.com/skills/#app-store-screenshot-creator"}, {"@type": "ListItem", "position": 4, "name": "App Onboarding Builder", "url": "https://neuhausapps.com/skills/#app-onboarding-builder"}, {"@type": "ListItem", "position": 5, "name": "Personalized Onboarding Quiz", "url": "https://neuhausapps.com/skills/#personalized-onboarding-quiz"}, {"@type": "ListItem", "position": 6, "name": "App Logo Designer", "url": "https://neuhausapps.com/skills/#app-logo-designer"}, {"@type": "ListItem", "position": 7, "name": "Liquid Glass Effects", "url": "https://neuhausapps.com/skills/#liquid-glass-effects"}, {"@type": "ListItem", "position": 8, "name": "App Website SEO", "url": "https://neuhausapps.com/skills/#app-website-seo"}, {"@type": "ListItem", "position": 9, "name": "AI Newsletter Writer", "url": "https://neuhausapps.com/skills/#ai-newsletter-writer"}, {"@type": "ListItem", "position": 10, "name": "SEO Blog Writer", "url": "https://neuhausapps.com/skills/#seo-blog-writer"}, {"@type": "ListItem", "position": 11, "name": "TikTok Slideshow Creator", "url": "https://neuhausapps.com/skills/#tiktok-slideshow-creator"}, {"@type": "ListItem", "position": 12, "name": "Facebook Ad Creator", "url": "https://neuhausapps.com/skills/#facebook-ad-creator"}, {"@type": "ListItem", "position": 13, "name": "Sales Funnel Builder", "url": "https://neuhausapps.com/skills/#sales-funnel-builder"}, {"@type": "ListItem", "position": 14, "name": "Sales Funnel Inspector", "url": "https://neuhausapps.com/skills/#sales-funnel-inspector"}, {"@type": "ListItem", "position": 15, "name": "App Revenue Dashboard", "url": "https://neuhausapps.com/skills/#app-revenue-dashboard"}]}}</script>
 </head>
 <body>
@@ -50,7 +50,9 @@
       <label class="opt"><input type="checkbox" id="updates" name="updates">Also send me Ian’s app-building tips when the newsletter starts. I can unsubscribe anytime.</label>
       <p class="promise">Confirm your address for one ZIP with 15 skills and two PDF guides.</p>
       <label class="sr" aria-hidden="true">Leave blank<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
-      <p id="note">No newsletter unless you opt in. <a href="#delivery">How we use your email</a></p>
+      <p id="note">No newsletter unless you opt in. <a href="#delivery">How we use your email</a><br>
+        <a href="/website-privacy/">Website privacy</a> · <a href="/terms.html#website">Website terms</a></p>
+      <div id="check" data-sitekey="0x4AAAAAAGzWI6Podfl7rpFV"></div>
       <p id="status" role="status" aria-live="polite" tabindex="-1"></p>
       <noscript>Enable JavaScript to request your ZIP or email support@neuhausapps.com.</noscript>
     </form>
@@ -200,10 +202,10 @@
   </section>
   <details id="delivery">
     <summary>How we use your email</summary>
-    <p>Neuhaus Apps uses your address to send a confirmation link for the pack. Cloudflare processes the request and Resend delivers the email. We use a scrambled identifier based on your IP address to limit repeated requests.</p>
-    <p>We clear unconfirmed addresses after 24 hours and pack request records after 31 days during the next request cleanup. If you choose app-building tips and confirm, we keep your address separately until you unsubscribe. Use the unsubscribe link in your email or <a href="mailto:support@neuhausapps.com">contact us</a> about your information.</p>
+    <p>Neuhaus Apps uses your address to send a confirmation link for the pack. Cloudflare Turnstile checks for bots. We use hashed email and network identifiers to limit requests. Resend delivers the email. You can block future pack emails from that message.</p>
+    <p>Confirmation clears your address from the delivery record. Daily cleanup removes unconfirmed addresses after 24 hours and request records after 31 days. If you choose app-building tips and confirm, we keep your address separately until you unsubscribe. Use the unsubscribe link in your email or <a href="mailto:support@neuhausapps.com">contact us</a> about your information.</p>
     <p>You may use and adapt the skills for personal and commercial projects. Please share this page instead of reselling or republishing the collection. These independent resources are not endorsed by Anthropic.</p>
   </details>
 </main>
-<footer><a href="https://neuhausapps.com/">Neuhaus Apps</a><a href="https://neuhausapps.com/blog/how-to-polish-a-mobile-app/">Mobile app design checklist ↗</a><a href="https://neuhausapps.com/#contact">Contact</a></footer>
+<footer><a href="https://neuhausapps.com/">Neuhaus Apps</a><a href="https://neuhausapps.com/blog/how-to-polish-a-mobile-app/">Mobile app design checklist ↗</a><a href="https://neuhausapps.com/#contact">Contact</a><a href="/website-privacy/">Website privacy</a><a href="/terms.html#website">Website terms</a></footer>
 </body></html>
