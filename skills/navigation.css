@@ -1,0 +1,16 @@
+/* Keep the existing studio header on one line when Skills is present. */
+@container nh (max-width: 950px) {
+  .nh .header-row .main-nav a { padding-inline: 8px }
+}
+@container nh (max-width: 560px) {
+  .nh .header-row .main-nav a { padding-inline: 5px }
+}
+@container nh (max-width: 395px) {
+  .nh .header-row .main-nav a { padding-inline: 3px }
+  .nh .header-row .wordmark { width: 68px }
+  .nh .header-row .wordmark img { height: auto }
+}
+@container nh (max-width: 355px) {
+  .nh .header-row .main-nav a { min-width: 37px; padding-inline: 3px; font-size: 11.5px }
+  .nh .header-row .wordmark { width: 56px }
+}
