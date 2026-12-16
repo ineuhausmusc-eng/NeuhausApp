@@ -75,7 +75,11 @@ body.nh{margin:0}
 .nh .phrase{grid-area:1/1;color:var(--tone);visibility:hidden;max-width:100%}
 .nh .phrase.is-active,.nh .phrase.is-leaving{visibility:visible}
 .nh .phrase .w{display:inline-block;white-space:nowrap}
-.nh .phrase .ch{display:inline-block}
+/* Each letter's box is shorter (line-height 1.02) and narrower (negative tracking) than
+   its glyph, and the blur filter clips paint to that box while it animates: descenders
+   and right edges were cut off until the animation ended. The padding gives the glyph
+   room; the matching negative margin keeps layout exactly where it was. */
+.nh .phrase .ch{display:inline-block;padding:.2em .1em;margin:-.2em -.1em}
 .nh .phrase.is-entering .ch{
   animation:nh-phrase-in .47s var(--ease-spring) calc(115ms + var(--i) * 10ms) both
 }
