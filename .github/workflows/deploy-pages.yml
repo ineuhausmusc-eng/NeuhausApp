@@ -47,6 +47,9 @@ jobs:
           VITE_TIKTOK_PIXEL_ID: ${{ vars.VITE_TIKTOK_PIXEL_ID }}
         run: node .pages/inject-orderless-config.mjs _site
 
+      - name: Match featured covers to the blog by article URL
+        run: python3 .pages/sync-home-covers.py _site
+
       - name: Generate production sitemaps
         run: python3 .pages/build-sitemap.py _site
 
