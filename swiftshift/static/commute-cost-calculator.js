@@ -48,6 +48,9 @@ function showResult() {
     value.textContent = '';
     explanation.textContent = 'Review the inputs below, then select Show my result.';
     costSummary.hidden = true;
+    dayCost.textContent = '';
+    monthCost.textContent = '';
+    yearCost.textContent = '';
     timeSummary.textContent = '';
     return;
   }

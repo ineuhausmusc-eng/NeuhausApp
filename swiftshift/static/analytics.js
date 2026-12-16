@@ -50,6 +50,12 @@
     </div>`;
   document.body.append(panel);
 
+  function reserveNoticeSpace() {
+    document.body.style.setProperty('--analytics-notice-space',
+      panel.hidden ? '0px' : `${panel.getBoundingClientRect().height + 32}px`);
+  }
+  new ResizeObserver(reserveNoticeSpace).observe(panel);
+
   const settings = document.createElement('button');
   settings.type = 'button';
   settings.id = 'analytics-settings';
@@ -100,11 +106,13 @@
   }
 
   panel.hidden = choice === 'granted' || choice === 'denied';
+  reserveNoticeSpace();
   if (choice === 'granted') startAnalytics();
 
   settings.addEventListener('click', () => {
     openedFromSettings = true;
     panel.hidden = false;
+    reserveNoticeSpace();
     panel.querySelector('button').focus();
   });
 
@@ -119,6 +127,7 @@
         // Falling back to the current page's choice avoids a storage dependency.
       }
       panel.hidden = true;
+      reserveNoticeSpace();
       if (openedFromSettings) settings.focus();
       if (choice === 'granted') {
         startAnalytics();
