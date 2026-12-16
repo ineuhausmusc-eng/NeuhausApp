@@ -19,7 +19,7 @@ const script = document.createElement('script')
 script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
 script.onerror = unavailable
 script.onload = () => {
-  window.turnstile.ready(() => {
+  try {
     widget = window.turnstile.render(check, {
       sitekey: check.dataset.sitekey,
       action: 'skills_pack',
@@ -28,7 +28,7 @@ script.onload = () => {
       'error-callback': () => { unavailable(); return true },
       'expired-callback': () => window.turnstile.reset(widget)
     })
-  })
+  } catch { unavailable() }
 }
 document.head.append(script)
 
