@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 288" role="img" aria-label="Neuhaus Apps">
+ <g fill="#fff9ef" stroke="#fff9ef" stroke-width="0" stroke-linejoin="round">
+  <path d="M11 21H68L160 133V63C160 35 150 24 130 23V21H191V23C173 24 163 34 163 63V185H157L43 42V139C43 168 52 179 74 180V182H11V180C30 179 40 169 40 139V39C30 27 24 23 11 23Z"/>
+  <path fill-rule="evenodd" d="M307 19H316L376 164C381 176 384 179 395 180V182H313V180C331 180 337 176 331 160L323.5 127H262L256 141C245 167 250 179 271 180V182H229V180C240 176 244 164 254 135ZM263.5 123H322L295 54Z"/>
+  <path fill="#c899fa" stroke="none" d="M206 3h6v206h-6Z"/>
+ </g>
+ <g transform="translate(0 259)"><g fill="none" stroke="#fff9ef" stroke-width="3.8" stroke-linecap="square" stroke-linejoin="miter">
+  <path transform="translate(11 0)" d="M2 22V2H3L19 22H20V2"/>
+  <path transform="translate(47 0)" d="M18 2H2V22H18M2 12H16"/>
+  <path transform="translate(80 0)" d="M2 2V13.8C2 19.5 5 22.4 11 22.4S20 19.5 20 13.8V2"/>
+  <path transform="translate(116 0)" d="M2 2V22M2 12H19M19 2V22"/>
+  <path transform="translate(151 0)" d="M1 22L10 2H12L21 22M5 16H17"/>
+  <path transform="translate(187 0)" d="M2 2V13.8C2 19.5 5 22.4 11 22.4S20 19.5 20 13.8V2"/>
+  <path transform="translate(222 0)" d="M18 5C14 0.5 3 0.8 2.6 6.8C2.1 14.6 18.9 9 18.5 17.1C18.2 23.4 6.5 24.2 2 19"/>
+  <path transform="translate(272 0)" d="M1 22L10 2H12L21 22M5 16H17"/>
+  <path transform="translate(308 0)" d="M2 22V2H11C21 2 21 14 11 14H2"/>
+  <path transform="translate(341 0)" d="M2 22V2H11C21 2 21 14 11 14H2"/>
+  <path transform="translate(373 0)" d="M18 5C14 0.5 3 0.8 2.6 6.8C2.1 14.6 18.9 9 18.5 17.1C18.2 23.4 6.5 24.2 2 19"/>
+ </g></g>
+</svg>

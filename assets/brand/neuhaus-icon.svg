@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Neuhaus Apps">
+ <rect width="512" height="512" rx="108" fill="#0d0d12"/><g transform="translate(27 135) scale(1.13)"><g fill="#fff9ef" stroke="#fff9ef" stroke-width="4.1" stroke-linejoin="round">
+  <path d="M11 21H68L160 133V63C160 35 150 24 130 23V21H191V23C173 24 163 34 163 63V185H157L43 42V139C43 168 52 179 74 180V182H11V180C30 179 40 169 40 139V39C30 27 24 23 11 23Z"/>
+  <path fill-rule="evenodd" d="M307 19H316L376 164C381 176 384 179 395 180V182H313V180C331 180 337 176 331 160L323.5 127H262L256 141C245 167 250 179 271 180V182H229V180C240 176 244 164 254 135ZM263.5 123H322L295 54Z"/>
+  <path fill="#c899fa" stroke="none" d="M204 3h10v206h-10Z"/>
+ </g></g>
+</svg>
