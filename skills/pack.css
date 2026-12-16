@@ -106,3 +106,4 @@ button:disabled{opacity:.68;cursor:progress}
 #delivery p{margin:12px 0 0}
 #delivery summary{font-size:1rem}
 @media(max-width:400px){header nav{gap:10px}header nav a{font-size:.8rem}}
+#check{margin:14px auto 0;display:flex;justify-content:center;max-width:100%;min-height:65px}#check>div{max-width:100%}#note a{display:inline-block;padding:.25rem .1rem}
