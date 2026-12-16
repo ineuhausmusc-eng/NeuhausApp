@@ -1,0 +1,14 @@
+footer a.studio-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  white-space: nowrap;
+}
+footer a.studio-home img {
+  display: block;
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
