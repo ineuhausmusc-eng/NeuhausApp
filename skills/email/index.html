@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BU4eQ5b93QoXQnPLlLoHYnpGzO5iPEZ4h5qJFtXt+PY='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Open your Skills email · Neuhaus Apps</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;display:grid;place-items:center;min-height:100vh;background:radial-gradient(ellipse at 50% 28%,#31223f,#0d0b13 72%);font:16px/1.55 -apple-system,system-ui,sans-serif;color:#e3ddec;text-align:center}
+main{padding:32px 24px;max-width:400px;margin:auto}
+b{color:#d8b7ff;text-transform:uppercase;letter-spacing:.17em;font-size:12px}
+h1{font-size:36px;color:#fffaf7;letter-spacing:-.055em;line-height:1.1}
+a{color:#edccff;text-underline-offset:4px}
+</style>
+</head>
+<body>
+<main>
+<b>Neuhaus Apps</b>
+<h1>Open the full link in your email</h1>
+<p>Use the original link from your Skills email in a browser with JavaScript enabled. No changes have been made.</p>
+<a href="mailto:support@neuhausapps.com">Contact support</a>
+</main>
+<script>
+const match = /^#(confirm|join|block|stop)\/([a-f0-9]{64})$/.exec(location.hash)
+if (match && !location.search && window.self === window.top) {
+  location.replace('https://neuhaus-skills.ineuhaus-musc.workers.dev/' + match[1] + '#' + match[2])
+}
+</script>
+</body>
+</html>
