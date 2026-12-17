@@ -438,10 +438,8 @@ body.nh{margin:0}
 }
 .nh .swift-feature h3 em{display:block;color:#c9b4ff;font-weight:665;font-style:normal}
 .nh .swift-feature__demo{grid-area:demo;min-width:0;justify-self:center;width:100%;max-width:385px}
-.nh .swift-feature__video{
-  display:block;width:100%;height:auto;aspect-ratio:600/1226;object-fit:contain;
-  border:4px solid #37344e;border-radius:clamp(23px,3cqi,37px);
-  background:#111125;box-shadow:0 0 0 1px #e6d8ff4a,0 18px 55px #090916b3,0 0 48px #8973ff39;
+.nh .swift-feature__demo .ss-device{
+  box-shadow:0 0 0 1px #e6d8ff4a,0 18px 55px #090916b3,0 0 48px #8973ff39;
 }
 .nh .swift-feature__demo figcaption{margin-top:13px;color:#c1bacf;font-size:11.5px;font-weight:650;text-align:center}
 .nh .swift-feature__notes{grid-area:notes;min-width:0;align-self:center;margin-top:85px}
@@ -477,7 +475,6 @@ body.nh{margin:0}
   .nh .swift-feature h3{margin-top:13px;font-size:clamp(2.16rem,8.6cqi,3.25rem)}
   .nh .swift-feature__app,.nh .swift-feature__actions{justify-content:center}
   .nh .swift-feature__demo{max-width:342px}
-  .nh .swift-feature__video{border-width:3px}
   .nh .swift-feature__notes{max-width:345px;padding-inline:5px}
   .nh .swift-feature__rule{margin-inline:auto}
   .nh .swift-feature__transcript{text-align:left}

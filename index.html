@@ -54,8 +54,10 @@
   </script>
   <meta name="theme-color" content="#0c0c10">
   <link rel="preload" href="assets/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/animated-home/home-studio.css?v=01b-glyph">
-<script src="assets/animated-home/home-studio.js" defer></script>
+<link rel="stylesheet" href="assets/animated-home/home-studio.css?v=shared-dictation">
+<script src="assets/animated-home/home-studio.js?v=shared-dictation" defer></script>
+<link rel="stylesheet" href="/swiftshift/static/try-compare/preview.css?v=phone-frame">
+<script type="module" src="/swiftshift/static/try-compare/preview.js?v=shared-dictation"></script>
   <link rel="stylesheet" href="/assets/blog/blog.css">
   <link rel="stylesheet" href="/skills/navigation.css">
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/brand/favicon-48.png">
@@ -155,27 +157,36 @@
             <h3 id="swift-feature-title">What’s the offer worth <em>after the commute?</em></h3>
           </div>
           <figure class="swift-feature__demo">
-            <video class="swift-feature__video" data-swift-sample
-              src="assets/animated-home/swiftshift-ai-conversation.mp4"
-              poster="assets/animated-home/swiftshift-ai-conversation.webp"
-              width="600" height="1226" preload="none" muted playsinline
-              aria-label="A sample Ask AI Compare+ conversation recorded in SwiftShift"
-              aria-describedby="swift-feature-caption"></video>
-            <figcaption id="swift-feature-caption">Sample conversation recorded in SwiftShift</figcaption>
+            <div class="ss-demo" data-dictation-only role="group" aria-label="SwiftShift dictation example">
+              <div class="ss-device">
+                <div class="ss-glass">
+                  <canvas class="ss-listening-light" width="78" height="169" aria-hidden="true" hidden></canvas>
+                  <img class="ss-logo" src="/swiftshift/static/icons/swiftshift-wordmark-480.webp" width="480" height="135" loading="lazy" alt="SwiftShift">
+                  <div class="ss-stage">
+                    <div class="ss-panel ss-dictation-idle">
+                      <img src="/swiftshift/static/try-compare/ai-compare-mark.png" width="54" height="48" loading="lazy" alt="">
+                      <span class="ss-kicker">AI Compare+ · Dictation example</span>
+                      <h4>Speak your two offers</h4>
+                      <p class="ss-quote">Compare $32 an hour from home with $70,000 a year, three office days, and $12 a day for parking.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption id="swift-feature-caption">SwiftShift’s animated dictation example</figcaption>
           </figure>
           <div class="swift-feature__notes">
             <span class="swift-feature__rule" aria-hidden="true"></span>
             <h4>Ask AI Compare+</h4>
-            <p>Ask what changes when an offer comes with a longer commute or different paid time off. SwiftShift compares the sample offers and shows the annual difference.</p>
+            <p>Say the pay, schedule, and commute costs for each offer. This example shows how SwiftShift displays your words as you speak.</p>
             <div class="swift-feature__actions">
-              <button class="swift-feature__replay" type="button" data-swift-replay hidden>Play sample</button>
+              <button class="swift-feature__replay" type="button" data-action="replay-visual" hidden>Play animation</button>
               <a class="story-link" href="/swiftshift/">Explore SwiftShift <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
             </div>
             <a class="story-link" href="/swiftshift/guides/is-a-higher-paying-job-worth-a-longer-commute/#commute-cost-calculator">Try the free commute cost calculator <span aria-hidden="true">→</span></a>
             <details class="swift-feature__transcript">
-              <summary>Read the sample conversation</summary>
-              <p><strong>Question</strong> If Meridian Health matches $49 an hour, does it tie Northline Medical after commute costs and paid time off?</p>
-              <p><strong>SwiftShift</strong> No. Meridian’s revised recurring value is $89,903 versus Northline’s $91,156, a $1,253 annual gap after modeled commute costs and PTO.</p>
+              <summary>Read the sample transcript</summary>
+              <p>Compare $32 an hour from home with $70,000 a year, three office days, and $12 a day for parking.</p>
             </details>
           </div>
         </article>

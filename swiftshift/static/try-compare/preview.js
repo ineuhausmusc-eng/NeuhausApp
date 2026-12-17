@@ -4,12 +4,16 @@ import { RibbonRenderer } from './electric.js';
 import { WaveDynamics } from './wave-dynamics.js';
 import { levels } from './example-levels.js';
 
-const demo = document.querySelector('#compare-preview');
+const demo = document.querySelector('#compare-preview, [data-dictation-only]');
+const dictationOnly = demo.hasAttribute('data-dictation-only');
+const headingTag = dictationOnly ? 'h4' : 'h2';
 const stage = demo.querySelector('.ss-stage');
-const replay = demo.querySelector('.ss-replay');
+const replay = dictationOnly ? document.querySelector('[data-action="replay-visual"]') : demo.querySelector('.ss-replay');
+const idlePanel = dictationOnly ? stage.firstElementChild.outerHTML : '';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const canAnimate = () => !reduced.matches && !navigator.connection?.saveData;
 const base = '/swiftshift/static/try-compare/';
-const pair = nextPortraitPair();
+const pair = dictationOnly ? [] : nextPortraitPair();
 const film = demo.querySelector('.ss-workspace-film');
 const light = demo.querySelector('.ss-listening-light');
 const lightContext = light.getContext('2d');
@@ -18,8 +22,9 @@ let visible = false;
 let motionEnabled = document.querySelector('.ink-control')?.dataset.paused !== 'true';
 let lastLightFrame = -1;
 function syncMotion() {
-  const active = visible && motionEnabled && !reduced.matches && !document.hidden && !navigator.connection?.saveData;
+  const active = visible && motionEnabled && canAnimate() && !document.hidden;
   demo.classList.toggle('ss-still', !active);
+  if (!film) return;
   if (active && screen !== 'intro') {
     if (!film.hasAttribute('src')) film.src = '/swiftshift/static/workspace/ink.mp4';
     film.play().catch(()=>{ /* The workspace poster stays visible if playback is blocked. */ });
@@ -31,10 +36,14 @@ document.addEventListener('swiftshift:background-motion', event=>{
 });
 document.addEventListener('visibilitychange', syncMotion);
 reduced.addEventListener('change', syncMotion);
-new IntersectionObserver(([entry])=>{
-  visible = entry.isIntersecting;
-  syncMotion();
-}).observe(demo);
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry])=>{
+    visible = entry.isIntersecting;
+    syncMotion();
+  }).observe(demo);
+} else {
+  visible = true;
+}
 function renderLight(seconds, still) {
   if (!lightContext || !lightAtlas.naturalWidth) return;
   // The app's listening-edge atlas starts with an entrance, then loops frames 292–447.
@@ -77,9 +86,9 @@ function show(kind, contents, focus = true) {
   light.hidden = kind !== 'intro';
   syncMotion();
   stage.innerHTML = '<div class="ss-panel ss-' + kind + '">' + contents + '</div>';
-  replay.hidden = kind !== 'home' && kind !== 'results';
+  replay.hidden = !dictationOnly && kind !== 'home' && kind !== 'results';
   if (focus) {
-    const h = stage.querySelector('h2');
+    const h = stage.querySelector(headingTag);
     h.tabIndex = -1;
     h.focus({preventScroll:true});
   }
@@ -93,7 +102,8 @@ function home(focus = true) {
     <div class="ss-portraits">${cards}</div><button class="ss-primary" data-action="start">Start comparison &nbsp; →</button>
     <button class="ss-plain" data-action="results">${editing ? 'See your results' : 'See example results'}</button>`,focus);
 }
-function intro(spoken = false) {
+function intro(spoken = false, focus = spoken) {
+  if (dictationOnly) replay.textContent = 'Replay animation';
   if (!lightAtlas.src) lightAtlas.src = base + 'dictation-edge.webp';
   const cues = clips.flatMap(([start, phrase], index)=>{
     const words = phrase.split(' ');
@@ -101,11 +111,11 @@ function intro(spoken = false) {
     return words.map((text,i)=>({text, time:start+(end-start)*i/words.length}));
   });
   show('intro', `<span class="ss-kicker">AI Compare+ · Dictation example</span>
-    <h2>Speak your two offers</h2>
+    <${headingTag}>Speak your two offers</${headingTag}>
     <p class="ss-quote" aria-label="${clips.map(c=>c[1]).join(' ')}">${cues.map(c=>'<span class="ss-word" aria-hidden="true"><i>'+c.text+'</i></span>').join(' ')}</p>
     <canvas aria-hidden="true"></canvas>
     <div class="ss-intro-actions"><button class="ss-plain" data-action="listen">Hear example</button>
-    <button class="ss-plain" data-action="skip">Skip to Compare →</button></div>`,spoken);
+    <button class="ss-plain" data-action="skip">${dictationOnly ? "Stop animation" : "Skip to Compare →"}</button></div>`,focus);
   lastLightFrame = -1;
   const quote = stage.querySelector('.ss-quote');
   const parts = [...quote.children];
@@ -135,7 +145,7 @@ function intro(spoken = false) {
       listen.hidden = true;
     }).catch(()=>{ if (session === introRun) listen.textContent = 'Try sound again'; });
   }
-  listen.onclick = beginSpeech;
+  listen.onclick = ()=>intro(true);
   introStart = performance.now();
   if (spoken) beginSpeech();
   function animate(now) {
@@ -151,6 +161,11 @@ function intro(spoken = false) {
     parts.forEach((word,i)=>word.classList.toggle('spoken', reduced.matches || t >= cues[i].time));
     if (playing && audio.ended) { playing = false; introStart = now - audio.duration*1000; }
     if (t >= 8.25) {
+      if (dictationOnly) {
+        listen.hidden = false;
+        // Keep the completed transcript in view on the homepage.
+        return;
+      }
       const focused = stage.contains(document.activeElement);
       const panel = stage.firstElementChild;
       if (reduced.matches || !panel.animate) return home(focused);
@@ -218,17 +233,32 @@ function results() {
 demo.addEventListener('click',e=>{
   const action = e.target.closest('button')?.dataset.action;
   if (action==='start' || (action==='compare' && screen==='home')) {step=0;editor();}
+  else if (action==='skip' && dictationOnly) {
+    stopIntro();
+    screen = 'home';
+    light.hidden = true;
+    stage.innerHTML = idlePanel;
+    replay.focus();
+  }
   else if (action==='compare' || action==='skip') home();
   else if (action==='replay') intro(true);
   else if (action==='results') results();
   else if (action==='back') {if(step>0){step--;editor();}else if(editing) results();else home();}
 });
-home(false);
-if (!reduced.matches) {
+if (dictationOnly) {
+  replay.hidden = false;
+  replay.addEventListener('click', ()=>{
+    intro(false, true);
+    demo.scrollIntoView({block:'center', behavior:reduced.matches ? 'instant' : 'smooth'});
+  });
+} else {
+  home(false);
+}
+if (canAnimate() && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries=>{
     if (!entries.some(e=>e.isIntersecting)) return;
     observer.disconnect();
-    if(screen==='home' && !demo.contains(document.activeElement)) intro();
+    if(canAnimate() && screen==='home' && !demo.contains(document.activeElement)) intro();
   },{threshold:.45});
   observer.observe(demo);
 }

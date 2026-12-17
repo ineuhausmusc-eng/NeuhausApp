@@ -10,21 +10,21 @@
   font-display: swap;
   font-weight: 700;
 }
-.ss-demo { font-family:"SwiftShift DM",system-ui,sans-serif; width:min(100%,375px); margin-inline:auto; text-align:center; scroll-margin-top:80px; color:#f5f7ff; color-scheme:dark; }
+.ss-demo { font-family:"SwiftShift DM",system-ui,sans-serif; width:min(100%,340px); margin-inline:auto; text-align:center; scroll-margin-top:80px; color:#f5f7ff; color-scheme:dark; }
 .ss-demo * {box-sizing:border-box}
 .ss-demo [hidden] {display:none!important}
-.ss-device {padding:4px;border-radius:36px;background:linear-gradient(130deg,#a0b5c7,#394255 13%,#121827 49%,#738993 82%,#28334c);box-shadow:0 24px 66px #02081470,0 0 0 1px #050811;}
-.ss-glass {position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;min-height:518px;padding:20px 15px 12px;border-radius:32px;border:2px solid #080c17;background:#111629 url('../workspace/ink.webp') center/cover;}
-.ss-workspace-film,.ss-listening-light {position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;z-index:-3;}
+.ss-device {display:grid;aspect-ratio:720/1564;padding:4px;border-radius:36px;background:linear-gradient(130deg,#a0b5c7,#394255 13%,#121827 49%,#738993 82%,#28334c);box-shadow:0 24px 66px #02081470,0 0 0 1px #050811;}
+.ss-glass {position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:20px 15px 12px;border-radius:32px;border:2px solid #080c17;background:#111629 url('../workspace/ink.webp') center/cover;}
+.ss-workspace-film,.ss-listening-light {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:-3;}
 .ss-listening-light {z-index:-1;background:linear-gradient(176deg,#02020b 16%,#05051e 89%,#23177e);}
 .ss-glass:before {content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(150deg,#202a40 0%,#141623 54%,#192938);opacity:.24;}
-.ss-logo {width:128px;height:36px;object-fit:contain;margin:0 auto 12px;}
+.ss-demo .ss-logo {display:block;width:128px;height:36px;object-fit:contain;margin:0 auto 12px;}
 .ss-stage {display:grid;align-content:center;flex:1;min-width:0;}
 .ss-panel {min-width:0;animation:ss-show .38s ease-out;}
 @keyframes ss-show{from{opacity:0;transform:translateY(5px)}}
-.ss-demo h2,.ss-demo h3,.ss-demo p,.ss-demo figure {margin:0;}
-.ss-demo h2 {font-size:clamp(1.48rem,5.4vw,1.95rem);line-height:1.12;letter-spacing:-.045em;text-align:center;}
-.ss-demo h2 {font-family:"SwiftShift DM",system-ui,sans-serif;font-weight:700;}
+.ss-demo h2,.ss-demo h3,.ss-demo h4,.ss-demo p,.ss-demo figure {margin:0;}
+.ss-demo :is(h2,h4) {font-size:clamp(1.48rem,5.4vw,1.95rem);line-height:1.12;letter-spacing:-.045em;text-align:center;}
+.ss-demo :is(h2,h4) {font-family:"SwiftShift DM",system-ui,sans-serif;font-weight:700;}
 .ss-demo .ss-home-title {
   font-size:clamp(1.75rem,7.75vw,2.35rem);font-style:italic;
   background-image:linear-gradient(110deg,transparent 37%,#fff9 49%,transparent 61%),linear-gradient(105deg,#f773df,#ae89ff,#60d0ff,#67f3af);
@@ -104,7 +104,8 @@
 .ss-replay,.ss-plain {min-height:44px;padding:6px 12px;border:0;background:transparent;color:#c7dbf4;font-size:.85rem!important;text-decoration:underline;text-underline-offset:4px;}
 .ss-kicker {display:block;color:#bedbe7;font-size:.69rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:4px 0 9px;}
 .ss-intro canvas {width:100%;height:auto;display:block;aspect-ratio:1000/360;}
-.ss-intro h2 {color:#efddff;}
+.ss-intro :is(h2,h4),.ss-dictation-idle h4 {color:#efddff;}
+.ss-dictation-idle img {display:block;width:54px;height:auto;margin:0 auto 17px;}
 .ss-demo .ss-quote {
   position:relative;overflow-x:clip;margin:16px auto 0;max-width:98%;min-height:4.7em;
   font-size:clamp(1.18rem,5.4vw,1.48rem);line-height:1.18;font-weight:700;letter-spacing:-.035em;
@@ -156,7 +157,7 @@
  .hero:has(.ss-demo) .cta-row {order:2;margin:0 auto;}
  .hero .ss-demo {order:3;}
 }
-@media(max-width:370px){.ss-glass{padding:14px 9px 9px;min-height:465px}.ss-step{padding-inline:0}.ss-fields{padding:8px;}.ss-step label{font-size:.8rem;}}
+@media(max-width:370px){.ss-glass{padding:14px 9px 9px}.ss-step{padding-inline:0}.ss-fields{padding:8px;}.ss-step label{font-size:.8rem;}}
 @media (max-width: 360px) {
  .site-header .wrap { flex-wrap: wrap; gap: 4px 6px; padding-inline: 12px; }
  .site-header .brand .wordmark { width: 100px; }
