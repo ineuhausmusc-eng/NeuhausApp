@@ -1,0 +1,33 @@
+@font-face{font-family:Manrope;src:url('/assets/fonts/manrope-latin-wght.woff2') format('woff2');font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;background:#0c0c10;color:#f4f3f8;font:400 16px/1.6 Manrope,Arial,sans-serif}
+body{margin:0}
+main{width:min(1060px,calc(100% - 40px));margin:45px auto}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+nav img{display:block;width:122px;height:auto}
+a{color:#ded6ff;text-underline-offset:.24em}
+.panel{overflow:hidden;border:1px solid #36323c;border-radius:22px;background:#141419;text-align:center}
+.cover{display:block;width:100%;max-height:285px;object-fit:cover;object-position:center 54%}
+.content{max-width:570px;margin:0 auto;padding:25px 22px 30px}
+h1{font-size:clamp(2.4rem,7vw,4rem);line-height:1.05;letter-spacing:-.065em;margin:12px 0 18px}
+h2{line-height:1.15;letter-spacing:-.045em}
+.eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#c8aaf9;font-weight:750}
+p{color:#dfdbe7;margin:0 0 15px}
+form{max-width:385px;margin:auto}
+label{display:block;margin:15px 0 5px;text-align:left}
+input[type=email]{width:100%;border:1px solid #777183;border-radius:10px;padding:12px 14px;color:#fff;background:#0c0c10;font:inherit}
+.choice{display:flex;gap:9px;font-size:.9rem;align-items:flex-start;margin-bottom:15px}
+.choice input{margin:.33em 0 0;width:1rem;height:1rem;flex:none}
+button,.button{display:inline-flex;justify-content:center;align-items:center;border:0;border-radius:10px;padding:12px 17px;background:#e3d9fa;color:#181320;font:750 15px Manrope,Arial,sans-serif;cursor:pointer;text-decoration:none}
+button[disabled]{opacity:.6;cursor:default}
+:focus-visible{outline:2px solid #c8aaf9;outline-offset:3px}
+#challenge{margin:0 auto 12px;min-height:66px;max-width:100%;display:grid;justify-content:center}
+#status{margin:12px auto 0;line-height:1.4}
+footer{text-align:center;color:#cbc6d5;font-size:.83rem;padding:18px}
+.samples{padding:24px 0 8px;text-align:center}
+.samples ul{display:flex;justify-content:center;gap:9px 20px;flex-wrap:wrap;padding:0;list-style:none}
+.review{max-width:540px}
+.review .button{margin:5px}
+[hidden]{display:none!important}
+
+.legal{font-size:.79rem;color:#cbc6d5;margin:16px auto 0;max-width:410px}
