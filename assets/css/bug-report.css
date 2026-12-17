@@ -1,0 +1,35 @@
+.bug-report {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  min-height: 44px;
+  text-underline-offset: .22em;
+}
+
+.bug-report-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  background: currentColor;
+  mask: url("/assets/brand/bug-report.svg") center / contain no-repeat;
+  -webkit-mask: url("/assets/brand/bug-report.svg") center / contain no-repeat;
+}
+
+.contact-report-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+.contact-report-links .bug-report {
+  font-size: .875rem;
+}
+
+.pay-calculator .bug-report {
+  margin-top: .25rem;
+}
+
+@media print {
+  .bug-report { display: none; }
+}
