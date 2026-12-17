@@ -41,6 +41,10 @@ if (form) {
     status.textContent = "Checking your request…";
     try {
       const result = await request({ action: "request", email: fields.get("email"), consent: fields.get("consent") === "on", challenge: proof });
+      if (result.status === 429) {
+        status.textContent = "We’ve reached the confirmation limit for now. Please try again later.";
+        return;
+      }
       if (result.status !== 202) throw new Error("unavailable");
       form.reset();
       status.textContent = "If this address can join and a confirmation is due, check your inbox for a message from Ian at SwiftShift.";
