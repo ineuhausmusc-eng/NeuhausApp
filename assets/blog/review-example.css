@@ -1,0 +1,21 @@
+@media screen{
+  .feature.polish .reading-copy .review-example{
+    margin:1.6em 0 2.2em;
+    padding:1.35em 1.5em;
+    background:var(--nightfall);
+    color:var(--leaf);
+    border-radius:16px;
+    scroll-margin-top:3rem;
+  }
+  .feature.polish .reading-copy .review-example::before{
+    content:"Before App Review";
+    display:block;
+    margin:0 0 .5rem;
+    color:var(--highlight);
+    font:400 1.6rem/1.22 var(--display);
+    letter-spacing:-.02em;
+  }
+  .feature.polish .reading-copy .review-example a:not(.button){color:var(--label);text-underline-offset:.24em}
+  .feature.polish .reading-copy .review-example a:focus-visible{outline-color:var(--highlight)}
+  .feature.polish .polish-checklist label:has(input:checked) strong{color:var(--link)}
+}

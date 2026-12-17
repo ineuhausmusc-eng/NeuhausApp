@@ -25,7 +25,8 @@
 <meta name="twitter:image" content="https://neuhausapps.com/assets/brand/neuhaus-apps-01a.png">
 <meta name="twitter:image:alt" content="Neuhaus Apps initials in ivory divided by a lilac line.">
 <link rel="icon" href="/assets/brand/neuhaus-icon.svg">
-<link rel="stylesheet" href="/skills/pack.css?v=2">
+<link rel="stylesheet" href="/skills/pack.css?v=4">
+<script src="/skills/examples.js?v=1" defer></script>
 <script src="/skills/request.js?v=2" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "15 free Claude skills for mobile apps", "url": "https://neuhausapps.com/skills/", "mainEntity": {"@type": "ItemList", "numberOfItems": 15, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "App Store Review Checker", "url": "https://neuhausapps.com/skills/#app-store-review-checker"}, {"@type": "ListItem", "position": 2, "name": "App Store Keyword Finder", "url": "https://neuhausapps.com/skills/#app-store-keyword-finder"}, {"@type": "ListItem", "position": 3, "name": "App Store Screenshot Creator", "url": "https://neuhausapps.com/skills/#app-store-screenshot-creator"}, {"@type": "ListItem", "position": 4, "name": "App Onboarding Builder", "url": "https://neuhausapps.com/skills/#app-onboarding-builder"}, {"@type": "ListItem", "position": 5, "name": "Personalized Onboarding Quiz", "url": "https://neuhausapps.com/skills/#personalized-onboarding-quiz"}, {"@type": "ListItem", "position": 6, "name": "App Logo Designer", "url": "https://neuhausapps.com/skills/#app-logo-designer"}, {"@type": "ListItem", "position": 7, "name": "Liquid Glass Effects", "url": "https://neuhausapps.com/skills/#liquid-glass-effects"}, {"@type": "ListItem", "position": 8, "name": "App Website SEO", "url": "https://neuhausapps.com/skills/#app-website-seo"}, {"@type": "ListItem", "position": 9, "name": "AI Newsletter Writer", "url": "https://neuhausapps.com/skills/#ai-newsletter-writer"}, {"@type": "ListItem", "position": 10, "name": "SEO Blog Writer", "url": "https://neuhausapps.com/skills/#seo-blog-writer"}, {"@type": "ListItem", "position": 11, "name": "TikTok Slideshow Creator", "url": "https://neuhausapps.com/skills/#tiktok-slideshow-creator"}, {"@type": "ListItem", "position": 12, "name": "Facebook Ad Creator", "url": "https://neuhausapps.com/skills/#facebook-ad-creator"}, {"@type": "ListItem", "position": 13, "name": "Sales Funnel Builder", "url": "https://neuhausapps.com/skills/#sales-funnel-builder"}, {"@type": "ListItem", "position": 14, "name": "Sales Funnel Inspector", "url": "https://neuhausapps.com/skills/#sales-funnel-inspector"}, {"@type": "ListItem", "position": 15, "name": "App Revenue Dashboard", "url": "https://neuhausapps.com/skills/#app-revenue-dashboard"}]}}</script>
 </head>
@@ -38,6 +39,10 @@
 </header>
 <main id="main">
   <section class="hero" id="pack" aria-labelledby="title">
+    <div class="collection">
+      <a href="#skills" class="browse">Explore the examples <span aria-hidden="true">↓</span></a>
+      <img src="/skills/folio.svg" alt="" width="560" height="530" fetchpriority="high">
+    </div>
     <h1 id="title">15 free Claude skills <span>for launching a mobile app</span></h1>
     <p class="intro">Check an App Store submission, plan onboarding or read a revenue report with Claude. Try the example prompts, then get all 15 skills in one ZIP.</p>
     <form id="request" method="post" aria-label="Get the free Claude skills">
@@ -47,10 +52,11 @@
         <input id="email" name="email" required maxlength="254" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="note"></label>
         <button type="submit" disabled>Get the free pack <span aria-hidden="true">→</span></button>
       </div>
-      <label class="opt"><input type="checkbox" id="updates" name="updates">Also send me Ian’s app-building tips when the newsletter starts. I can unsubscribe anytime.</label>
-      <p class="promise">Confirm your address for one ZIP with 15 skills and two PDF guides.</p>
+      <label class="opt"><input type="checkbox" id="updates" name="updates">Also send me Ian’s app-building tips when the newsletter starts. I’ll confirm by email and can unsubscribe anytime.</label>
+      <p class="promise">Your email link lasts 24 hours. Once you confirm, you have 10 minutes to download the ZIP once.</p>
       <label class="sr" aria-hidden="true">Leave blank<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
-      <p id="note">No newsletter unless you opt in. <a href="#delivery">How we use your email</a><br>
+      <p id="note">Leaving the box unchecked keeps your current tips preference.<br>
+        <a href="/website-privacy/#choices">How to unsubscribe</a> · <a href="#delivery">How we use your email</a><br>
         <a href="/website-privacy/">Website privacy</a> · <a href="/terms.html#website">Website terms</a></p>
       <div id="check" data-sitekey="0x4AAAAAAGzWI6Podfl7rpFV"></div>
       <p id="status" role="status" aria-live="polite" tabindex="-1"></p>
@@ -59,18 +65,20 @@
   </section>
   <section id="skills" aria-labelledby="inside">
     <h2 id="inside">Inside the pack</h2>
+    <p class="try-note">Explore any example without signing up. Share a practice run with your team using its public link.</p>
     <nav class="jump" aria-label="Skill categories"><a href="#store">App Store &amp; review <i>3</i></a><a href="#design">First run &amp; design <i>4</i></a><a href="#growth">Content &amp; growth <i>5</i></a><a href="#checkout">Checkout &amp; revenue <i>3</i></a></nav>
     <section class="cluster" id="store"><h3>App Store &amp; review <small>3 skills</small></h3><ul>
 <li id="app-store-review-checker">
-  <div><h4>App Store Review Checker</h4><code>/app-store-review-checker</code></div>
+  <div class="skill-name"><svg class="skill-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v17h14V4h-4M9 3h6v4H9zM8 13l3 3 5-6"/></svg><h4><a class="example-link" href="#app-store-review-checker" aria-label="App Store Review Checker example">App Store Review Checker<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l2-2M8 16l8-8"/></svg></a></h4><code>/app-store-review-checker</code></div>
   <p>Walk through sign-in, permissions and purchases to spot where an app reviewer could get stuck.</p>
   <details><summary>See practice run<span class="sr"> for App Store Review Checker</span></summary>
     <div class="practice"><div><b>Try this in Claude · Fictional example</b><p>A reviewer can sign in to my invoice app but the dashboard is empty. Export requires a paid invoice. Audit the path and draft revised notes.</p></div>
-    <div><b>What to look for</b><p>Access works. Export remains blocked because the reviewer has no paid invoice. If you control the review account, add a fictional paid invoice. Have the app owner retest from a fresh login. After verification, use “Open Invoices, choose Sample 104, then tap Export PDF.”</p></div></div>
+    <div><b>What to look for</b><p>Signing in works, but the empty account blocks export. Add a fictional paid invoice to a demo account you control. Sign in afresh, export the invoice and open the PDF. Only after the test passes, give the reviewer steps such as “Open Invoices, choose Sample 104, then tap Export PDF.” Keep real customer data out of the demo.</p>
+    <p class="source"><a href="https://developer.apple.com/app-store/review/guidelines/#before-you-submit">Apple’s guidance on review access ↗</a>Checked December 17, 2026</p></div></div>
   </details>
 </li>
 <li id="app-store-keyword-finder">
-  <div><h4>App Store Keyword Finder</h4><code>/app-store-keyword-finder</code></div>
+  <div class="skill-name"><svg class="skill-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><h4><a class="example-link" href="#app-store-keyword-finder" aria-label="App Store Keyword Finder example">App Store Keyword Finder<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l2-2M8 16l8-8"/></svg></a></h4><code>/app-store-keyword-finder</code></div>
   <p>Find phrases that match a real app feature and turn the best one into a store listing test.</p>
   <details><summary>See practice run<span class="sr"> for App Store Keyword Finder</span></summary>
     <div class="practice"><div><b>Try this in Claude · Fictional example</b><p>My iPhone app compares salary after parking and tolls. Choose between job search, commute cost calculator and salary tracker for US users. I have no volume data.</p></div>
@@ -78,7 +86,7 @@
   </details>
 </li>
 <li id="app-store-screenshot-creator">
-  <div><h4>App Store Screenshot Creator</h4><code>/app-store-screenshot-creator</code></div>
+  <div class="skill-name"><svg class="skill-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 17l6-6 4 4 3-3 5 5M15 9h.1"/></svg><h4><a class="example-link" href="#app-store-screenshot-creator" aria-label="App Store Screenshot Creator example">App Store Screenshot Creator<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l2-2M8 16l8-8"/></svg></a></h4><code>/app-store-screenshot-creator</code></div>
   <p>Arrange real screens into a store gallery with a clear first frame and a caption for each benefit.</p>
   <details><summary>See practice run<span class="sr"> for App Store Screenshot Creator</span></summary>
     <div class="practice"><div><b>Try this in Claude · Fictional example</b><p>My app has a weekly spending chart, an add-order screen and a goal screen. Plan three screenshot captions and show the first layout on a 1200 by 2400 draft canvas.</p></div>
@@ -88,7 +96,7 @@
 </ul></section>
 <section class="cluster" id="design"><h3>First run &amp; design <small>4 skills</small></h3><ul>
 <li id="app-onboarding-builder">
-  <div><h4>App Onboarding Builder</h4><code>/app-onboarding-builder</code></div>
+  <div class="skill-name"><svg class="skill-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2M11 18h2M9 9l3 3 3-3"/></svg><h4><a class="example-link" href="#app-onboarding-builder" aria-label="App Onboarding Builder example">App Onboarding Builder<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l2-2M8 16l8-8"/></svg></a></h4><code>/app-onboarding-builder</code></div>
   <p>Design a short first run, including the first useful action, a fair paywall and a way back.</p>
   <details><summary>See practice run<span class="sr"> for App Onboarding Builder</span></summary>
     <div class="practice"><div><b>Try this in Claude · Fictional example</b><p>A meal planner can show a free sample menu. Saving a personal menu is paid. Design the shortest first run.</p></div>
@@ -96,7 +104,7 @@
   </details>
 </li>
 <li id="personalized-onboarding-quiz">
-  <div><h4>Personalized Onboarding Quiz</h4><code>/personalized-onboarding-quiz</code></div>
+  <div class="skill-name"><svg class="skill-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H9l-5 4zM9 9h6M9 13h3"/></svg><h4><a class="example-link" href="#personalized-onboarding-quiz" aria-label="Personalized Onboarding Quiz example">Personalized Onboarding Quiz<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l2-2M8 16l8-8"/></svg></a></h4><code>/personalized-onboarding-quiz</code></div>
   <p>Ask only questions that change a recommendation and show users how their answers matter.</p>
   <details><summary>See practice run<span class="sr"> for Personalized Onboarding Quiz</span></summary>
     <div class="practice"><div><b>Try this in Claude · Fictional example</b><p>Build a quiz for a writing app with five-minute prompts, 20-minute sessions and optional reminders. Use no more than two questions.</p></div>
@@ -104,7 +112,7 @@
   </details>
 </li>
 <li id="app-logo-designer">
-  <div><h4>App Logo Designer</h4><code>/app-logo-designer</code></div>
+  <div class="skill-name"><svg class="skill-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l3-12 6-5 6 5 3 12-9-5zM12 4v11"/></svg><h4><a class="example-link" href="#app-logo-designer" aria-label="App Logo Designer example">App Logo Designer<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l2-2M8 16l8-8"/></svg></a></h4><code>/app-logo-designer</code></div>
   <p>Create a wordmark that fits an existing app icon and stays readable at small sizes.</p>
   <details><summary>See practice run<span class="sr"> for App Logo Designer</span></summary>
     <div class="practice"><div><b>Try this in Claude · Fictional example</b><p>Design a wordmark for the fictional note app Mossline. The icon is a rounded leaf. It needs to fit a narrow phone header.</p></div>
@@ -112,7 +120,7 @@
   </details>
 </li>
 <li id="liquid-glass-effects">
-  <div><h4>Liquid Glass Effects</h4><code>/liquid-glass-effects</code></div>
+  <div class="skill-name"><svg class="skill-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 8l10 6 10-6zM2 12l10 6 10-6M2 16l10 6 10-6"/></svg><h4><a class="example-link" href="#liquid-glass-effects" aria-label="Liquid Glass Effects example">Liquid Glass Effects<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l2-2M8 16l8-8"/></svg></a></h4><code>/liquid-glass-effects</code></div>
   <p>Prototype a glass selector that follows a drag and still works with motion and transparency reduced.</p>
   <details><summary>See practice run<span class="sr"> for Liquid Glass Effects</span></summary>
     <div class="practice"><div><b>Try this in Claude · Fictional example</b><p>Make a web selector with tabs Today, Week and Month. The track is 300 pixels wide and the lens is 88 pixels wide. Explain drag behavior.</p></div>
@@ -122,7 +130,7 @@
 </ul></section>
 <section class="cluster" id="growth"><h3>Content &amp; growth <small>5 skills</small></h3><ul>
 <li id="app-website-seo">
-  <div><h4>App Website SEO</h4><code>/app-website-seo</code></div>
+  <div class="skill-name"><svg class="skill-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg><h4><a class="example-link" href="#app-website-seo" aria-label="App Website SEO example">App Website SEO<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l2-2M8 16l8-8"/></svg></a></h4><code>/app-website-seo</code></div>
   <p>Turn a search question into a useful landing page and check how readers reach your app.</p>
   <details><summary>See practice run<span class="sr"> for App Website SEO</span></summary>
     <div class="practice"><div><b>Try this in Claude · Fictional example</b><p>Our calculator shows $2,808 in extra annual driving costs. A visitor asks if a $4,000 raise covers it. Draft the useful part of the page and a search title.</p></div>
@@ -130,7 +138,7 @@
   </details>
 </li>
 <li id="ai-newsletter-writer">
-  <div><h4>AI Newsletter Writer</h4><code>/ai-newsletter-writer</code></div>
+  <div class="skill-name"><svg class="skill-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM2 6l10 8L22 6"/></svg><h4><a class="example-link" href="#ai-newsletter-writer" aria-label="AI Newsletter Writer example">AI Newsletter Writer<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l2-2M8 16l8-8"/></svg></a></h4><code>/ai-newsletter-writer</code></div>
   <p>Write useful welcome emails and keep download requests separate from ongoing subscriptions.</p>
   <details><summary>See practice run<span class="sr"> for AI Newsletter Writer</span></summary>
     <div class="practice"><div><b>Try this in Claude · Fictional example</b><p>Write a launch email for someone who asked for one free design worksheet and declined ongoing tips. The worksheet covers the first screen.</p></div>
@@ -138,7 +146,7 @@
   </details>
 </li>
 <li id="seo-blog-writer">
-  <div><h4>SEO Blog Writer</h4><code>/seo-blog-writer</code></div>
+  <div class="skill-name"><svg class="skill-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L17 3l4 4L9 19zM14 6l4 4M13 20h8"/></svg><h4><a class="example-link" href="#seo-blog-writer" aria-label="SEO Blog Writer example">SEO Blog Writer<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l2-2M8 16l8-8"/></svg></a></h4><code>/seo-blog-writer</code></div>
   <p>Write a useful search article around a real question, an original example and a practical next step.</p>
   <details><summary>See practice run<span class="sr"> for SEO Blog Writer</span></summary>
     <div class="practice"><div><b>Try this in Claude · Fictional example</b><p>Draft a short guide answering how many hours a 20-minute each-way commute takes over three office days a week for 48 weeks.</p></div>
@@ -146,7 +154,7 @@
   </details>
 </li>
 <li id="tiktok-slideshow-creator">
-  <div><h4>TikTok Slideshow Creator</h4><code>/tiktok-slideshow-creator</code></div>
+  <div class="skill-name"><svg class="skill-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM10 8l6 4-6 4z"/></svg><h4><a class="example-link" href="#tiktok-slideshow-creator" aria-label="TikTok Slideshow Creator example">TikTok Slideshow Creator<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l2-2M8 16l8-8"/></svg></a></h4><code>/tiktok-slideshow-creator</code></div>
   <p>Build a slide-by-slide story with a strong opener, a real demonstration and a useful finish.</p>
   <details><summary>See practice run<span class="sr"> for TikTok Slideshow Creator</span></summary>
     <div class="practice"><div><b>Try this in Claude · Fictional example</b><p>Create six slides for a simple takeout tracker. Show how four $18 orders add up. Use only original graphics.</p></div>
@@ -154,7 +162,7 @@
   </details>
 </li>
 <li id="facebook-ad-creator">
-  <div><h4>Facebook Ad Creator</h4><code>/facebook-ad-creator</code></div>
+  <div class="skill-name"><svg class="skill-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v5h4l12 4V5L7 10zM7 10v5l2 6h4l-2-5"/></svg><h4><a class="example-link" href="#facebook-ad-creator" aria-label="Facebook Ad Creator example">Facebook Ad Creator<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l2-2M8 16l8-8"/></svg></a></h4><code>/facebook-ad-creator</code></div>
   <p>Create three ad directions for one real feature, each with copy and a matching visual brief.</p>
   <details><summary>See practice run<span class="sr"> for Facebook Ad Creator</span></summary>
     <div class="practice"><div><b>Try this in Claude · Fictional example</b><p>Draft three ads for a timer that lets people start a five-minute focus session from a widget. No price information is available.</p></div>
@@ -164,7 +172,7 @@
 </ul></section>
 <section class="cluster" id="checkout"><h3>Checkout &amp; revenue <small>3 skills</small></h3><ul>
 <li id="sales-funnel-builder">
-  <div><h4>Sales Funnel Builder</h4><code>/sales-funnel-builder</code></div>
+  <div class="skill-name"><svg class="skill-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 9v6l-4 2v-8z"/></svg><h4><a class="example-link" href="#sales-funnel-builder" aria-label="Sales Funnel Builder example">Sales Funnel Builder<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l2-2M8 16l8-8"/></svg></a></h4><code>/sales-funnel-builder</code></div>
   <p>Map the path from an ad to usable app access, including cancellation and recovery.</p>
   <details><summary>See practice run<span class="sr"> for Sales Funnel Builder</span></summary>
     <div class="practice"><div><b>Try this in Claude · Fictional example</b><p>Sketch a checkout for a fictional monthly recipe app. A buyer can pay on the web and sign in later. Confirmation sometimes takes a minute.</p></div>
@@ -172,7 +180,7 @@
   </details>
 </li>
 <li id="sales-funnel-inspector">
-  <div><h4>Sales Funnel Inspector</h4><code>/sales-funnel-inspector</code></div>
+  <div class="skill-name"><svg class="skill-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 4v6q-1 6-9 10-8-4-9-10V6zM8 12l3 3 5-6"/></svg><h4><a class="example-link" href="#sales-funnel-inspector" aria-label="Sales Funnel Inspector example">Sales Funnel Inspector<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l2-2M8 16l8-8"/></svg></a></h4><code>/sales-funnel-inspector</code></div>
   <p>Trace a test purchase across checkout, access and analytics to find missing or repeated events.</p>
   <details><summary>See practice run<span class="sr"> for Sales Funnel Inspector</span></summary>
     <div class="practice"><div><b>Try this in Claude · Fictional example</b><p>In a test flow, order DEMO-7 is confirmed once, grants one entitlement and records a purchase event twice after a refresh. What failed?</p></div>
@@ -180,7 +188,7 @@
   </details>
 </li>
 <li id="app-revenue-dashboard">
-  <div><h4>App Revenue Dashboard</h4><code>/app-revenue-dashboard</code></div>
+  <div class="skill-name"><svg class="skill-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-3M13 16V8M18 16V5"/></svg><h4><a class="example-link" href="#app-revenue-dashboard" aria-label="App Revenue Dashboard example">App Revenue Dashboard<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l2-2M8 16l8-8"/></svg></a></h4><code>/app-revenue-dashboard</code></div>
   <p>Combine redacted store reports into a dashboard with separate totals for each currency.</p>
   <details><summary>See practice run<span class="sr"> for App Revenue Dashboard</span></summary>
     <div class="practice"><div><b>Try this in Claude · Fictional example</b><p>Use fictional final proceeds for April. App A earned USD 120 at Apple, had a separate USD -10 refund and earned USD 45 on Google Play. App B earned EUR 20. Make the totals clear.</p></div>
@@ -204,8 +212,15 @@
     <summary>How we use your email</summary>
     <p>Neuhaus Apps uses your address to send a confirmation link for the pack. Cloudflare Turnstile checks for bots. We use hashed email and network identifiers to limit requests. Resend delivers the email. You can block future pack emails from that message.</p>
     <p>Confirming clears your address from the delivery record and cancels other pending requests for that address. We clear unconfirmed addresses at the next daily cleanup after 24 hours and remove request records at the next cleanup after 31 days. If you choose app-building tips and confirm, we keep your address separately until you unsubscribe. Use the unsubscribe link in your email or <a href="mailto:support@neuhausapps.com">contact us</a> about your information.</p>
-    <p>You may use and adapt the skills for personal and commercial projects. Please share this page instead of reselling or republishing the collection. These independent resources are not endorsed by Anthropic.</p>
+    <p>These independent resources are not endorsed by Anthropic.</p>
   </details>
+  <section id="sharing" aria-labelledby="sharing-title">
+    <h2 id="sharing-title">Using the skills with others</h2>
+    <dl>
+      <div><dt>Can I use them for a client?</dt><dd>Yes. You can use and adapt the skills for personal and commercial projects. You own your project materials.</dd></div>
+      <div><dt>What can I share with my team?</dt><dd>Share a public example or send your team the <a href="#pack">pack request page</a>. If you share a modified excerpt, keep the license notice and say what changed. You may not resell the pack, republish the full collection or imply our endorsement. See the <a href="/terms.html#website">Skills license terms</a>.</dd></div>
+    </dl>
+  </section>
 </main>
 <footer><a href="https://neuhausapps.com/">Neuhaus Apps</a><a href="https://neuhausapps.com/blog/how-to-polish-a-mobile-app/">Mobile app design checklist ↗</a><a href="https://neuhausapps.com/#contact">Contact</a><a href="/website-privacy/">Website privacy</a><a href="/terms.html#website">Website terms</a></footer>
 </body></html>

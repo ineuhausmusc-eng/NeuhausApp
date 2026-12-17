@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 530">
+<defs>
+ <linearGradient id="lavender" x2=".86" y2="1">
+  <stop stop-color="#f7eaff"/><stop offset=".22" stop-color="#d9b8f1"/><stop offset=".64" stop-color="#b799e6"/><stop offset="1" stop-color="#8d7bcd"/>
+ </linearGradient>
+ <linearGradient id="satin" x2=".96" y2="1"><stop stop-color="#fff8e5"/><stop offset=".68" stop-color="#f9c790"/><stop offset="1" stop-color="#f39876"/></linearGradient>
+ <linearGradient id="cover" x1=".15" y1="0" x2=".85" y2="1"><stop stop-color="#564369"/><stop offset=".38" stop-color="#34254b"/><stop offset=".82" stop-color="#241b32"/><stop offset="1" stop-color="#1b1427"/></linearGradient>
+ <linearGradient id="foil" x2="1" y2=".6"><stop stop-color="#cfacff"/><stop offset=".29" stop-color="#faf0ce"/><stop offset=".56" stop-color="#cbb1ff"/><stop offset=".85" stop-color="#ffdaa6"/><stop offset="1" stop-color="#e2baff"/></linearGradient>
+ <filter id="shadow" x="-55%" y="-45%" width="210%" height="220%"><feDropShadow dx="1" dy="14" stdDeviation="12" flood-color="#080411" flood-opacity=".55"/></filter>
+ <rect id="card" x="-141" y="-187" width="282" height="374" rx="18"/>
+ <rect id="keyline" x="-131" y="-177" width="262" height="354" rx="10" fill="none"/>
+ <g id="star"><path d="M0-12Q1-1 11 0Q1 1 0 12Q-1 1-11 0Q-1-1 0-12Z"/></g>
+ <g id="back"><use href="#keyline" stroke="currentColor"/><use href="#star" x="107" y="-150" fill="currentColor"/><use href="#star" x="-107" y="-150" fill="currentColor"/></g>
+ <g id="coil" fill="none" stroke-width=".9"><ellipse rx="48" ry="113" transform="rotate(0)"/><ellipse rx="48" ry="113" transform="rotate(4)"/><ellipse rx="48" ry="113" transform="rotate(8)"/><ellipse rx="48" ry="113" transform="rotate(12)"/><ellipse rx="48" ry="113" transform="rotate(16)"/><ellipse rx="48" ry="113" transform="rotate(20)"/><ellipse rx="48" ry="113" transform="rotate(24)"/><ellipse rx="48" ry="113" transform="rotate(28)"/><ellipse rx="48" ry="113" transform="rotate(32)"/><ellipse rx="48" ry="113" transform="rotate(36)"/><ellipse rx="48" ry="113" transform="rotate(40)"/><ellipse rx="48" ry="113" transform="rotate(44)"/><ellipse rx="48" ry="113" transform="rotate(48)"/><ellipse rx="48" ry="113" transform="rotate(52)"/><ellipse rx="48" ry="113" transform="rotate(56)"/><ellipse rx="48" ry="113" transform="rotate(60)"/><ellipse rx="48" ry="113" transform="rotate(64)"/><ellipse rx="48" ry="113" transform="rotate(68)"/><ellipse rx="48" ry="113" transform="rotate(72)"/><ellipse rx="48" ry="113" transform="rotate(76)"/><ellipse rx="48" ry="113" transform="rotate(80)"/><ellipse rx="48" ry="113" transform="rotate(84)"/><ellipse rx="48" ry="113" transform="rotate(88)"/><ellipse rx="48" ry="113" transform="rotate(92)"/><ellipse rx="48" ry="113" transform="rotate(96)"/><ellipse rx="48" ry="113" transform="rotate(100)"/><ellipse rx="48" ry="113" transform="rotate(104)"/><ellipse rx="48" ry="113" transform="rotate(108)"/><ellipse rx="48" ry="113" transform="rotate(112)"/><ellipse rx="48" ry="113" transform="rotate(116)"/><ellipse rx="48" ry="113" transform="rotate(120)"/><ellipse rx="48" ry="113" transform="rotate(124)"/><ellipse rx="48" ry="113" transform="rotate(128)"/><ellipse rx="48" ry="113" transform="rotate(132)"/><ellipse rx="48" ry="113" transform="rotate(136)"/><ellipse rx="48" ry="113" transform="rotate(140)"/><ellipse rx="48" ry="113" transform="rotate(144)"/><ellipse rx="48" ry="113" transform="rotate(148)"/><ellipse rx="48" ry="113" transform="rotate(152)"/><ellipse rx="48" ry="113" transform="rotate(156)"/><ellipse rx="48" ry="113" transform="rotate(160)"/><ellipse rx="48" ry="113" transform="rotate(164)"/><ellipse rx="48" ry="113" transform="rotate(168)"/><ellipse rx="48" ry="113" transform="rotate(172)"/><ellipse rx="48" ry="113" transform="rotate(176)"/></g>
+</defs>
+<g transform="translate(280 269)">
+ <g transform="translate(48 4) rotate(23)" filter="url(#shadow)"><use href="#card" fill="url(#satin)" stroke="#ffeed6"/><use href="#back" color="#925a37"/><use href="#coil" stroke="#9d603c"/></g>
+ <g transform="translate(-49 -3) rotate(-18)" filter="url(#shadow)"><use href="#card" fill="url(#lavender)" stroke="#e6ceff"/><use href="#back" color="#644b88"/><use href="#coil" stroke="#5a4278"/></g>
+ <g transform="translate(0 -6) rotate(5)" filter="url(#shadow)">
+  <use href="#card" fill="url(#cover)" stroke="#baa4d7" stroke-width="1.4"/><use href="#keyline" stroke="url(#foil)"/>
+  <g fill="url(#foil)"><use href="#star" x="-107" y="-150"/><use href="#star" x="107" y="-150"/><use href="#star" x="-107" y="150"/><use href="#star" x="107" y="150"/></g>
+  <g fill="#fcead7" font-family="ui-monospace,Menlo,monospace" font-size="11" letter-spacing="2.4" text-anchor="middle"><text y="-145">NEUHAUS APPS</text><text y="153">SKILLS  /  15</text></g>
+  <g stroke="url(#foil)"><use href="#coil"/><circle r="42" fill="none"/><circle r="118" fill="none" stroke-dasharray="1 4"/></g>
+  <g transform="translate(-31 -16) scale(.151)"><g fill="#fff9ef" stroke="#fff9ef" stroke-width="4.1" stroke-linejoin="round">
+  <path d="M11 21H68L160 133V63C160 35 150 24 130 23V21H191V23C173 24 163 34 163 63V185H157L43 42V139C43 168 52 179 74 180V182H11V180C30 179 40 169 40 139V39C30 27 24 23 11 23Z"/>
+  <path fill-rule="evenodd" d="M307 19H316L376 164C381 176 384 179 395 180V182H313V180C331 180 337 176 331 160L323.5 127H262L256 141C245 167 250 179 271 180V182H229V180C240 176 244 164 254 135ZM263.5 123H322L295 54Z"/>
+  <path fill="#c899fa" stroke="none" d="M204 3h10v206h-10Z"/>
+ </g></g>
+ </g>
+</g></svg>

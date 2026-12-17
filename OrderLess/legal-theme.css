@@ -84,3 +84,26 @@
   :is(.terms-section, .policy-section) :is(p, li) a { text-underline-offset: .22em; }
   .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+/* Keep the pearl illustration in the margins without interrupting long passages. */
+@media screen {
+  :root{--muted:#4f3f58;--accent:#6128a1;--accent-dark:#411878;--line:#e5d8e8;--surface:#fffcff;--shadow:0 16px 54px #4722580c}
+  body::before{opacity:.55}
+  .hero h1{letter-spacing:-.052em}
+  .hero .hero-accent{font:italic 1.02em/1.08 Georgia,serif;letter-spacing:-.045em;color:#702895;background:none;-webkit-text-fill-color:currentColor}
+  .hero-copy{line-height:1.65;text-wrap:pretty}
+  .trust-card,.highlight,.purchase-card,.toc{background:#fffdfbf2;box-shadow:var(--shadow);border-color:var(--line)}
+  .toc a{font-size:.89rem;font-weight:550}
+  .toc h2{color:var(--accent);font-size:.78rem}
+  .terms-section,.policy-section{scroll-margin-top:5.5rem}
+  .section-label{font-weight:720;letter-spacing:.1em}
+  :is(.terms-section,.policy-section) h2{font-size:clamp(1.72rem,3.1vw,2.16rem);line-height:1.16;letter-spacing:-.042em;text-wrap:balance}
+  :is(.terms-section,.policy-section) > :is(p,ul){line-height:1.73;max-width:68ch;text-wrap:pretty}
+  :is(.terms-section,.policy-section) h3{margin-top:1.55rem}
+  #web-checkout{scroll-margin-top:6rem}
+  #billing > p:has(> strong:first-child), #web-checkout + p{padding:1.15rem 1.3rem;background:#f5effa;border-radius:14px}
+  #billing > p:has(> strong:first-child) strong{display:block;margin-bottom:.35rem;color:var(--accent-dark)}
+}
+@media screen and (min-width:901px){
+  .toc{max-height:calc(100dvh - 60px);overflow:auto;scrollbar-width:thin;scrollbar-color:#cfbdda transparent}
+}

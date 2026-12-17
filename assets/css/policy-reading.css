@@ -1,0 +1,36 @@
+/* Longer Neuhaus documents share the studio's type and section markers. */
+@media screen {
+  .prayer-privacy,.prayer-legal {
+    --ink:#121117;--panel:#211e29;--line:#383443;--paper:#fff9ed;--paper-dim:#d6d1dd;
+    --signal:#d8b6ff;--peach:#ebdcff;--peach-dim:#d5b5f9;--reading-face:Georgia,"Iowan Old Style",serif;
+    overflow-wrap:anywhere;
+  }
+  .prayer-privacy{background:radial-gradient(ellipse 62rem 36rem at 28% 0,#2d233c,transparent),var(--ink)}
+  .prayer-privacy a{color:#dfc4ff}
+  .prayer-document{counter-reset:part;width:min(44rem,calc(100% - 2.5rem))}
+  .prayer-document h1,.prayer-legal .hero-title{
+    font:400 clamp(2.7rem,6.6vw,5rem)/1.04 var(--reading-face);letter-spacing:-.052em;text-wrap:balance;
+  }
+  .prayer-legal .hero-title{font-size:clamp(3.4rem,7.8vw,6.75rem)}
+  .prayer-legal .hero-title .line-outline{color:var(--signal);-webkit-text-fill-color:currentColor;font-style:italic}
+  .prayer-legal .legal-hero-atmosphere{background:radial-gradient(ellipse at 20% 0,#322344,transparent 68%)}
+  .prayer-legal .summary-card{padding:clamp(22px,4vw,42px);background:linear-gradient(110deg,#272231,#1e1b26);gap:20px;box-shadow:none}
+  .prayer-legal .summary-text p{max-width:75ch;font-size:1.02rem}
+  .prayer-legal .summary-text h2{letter-spacing:-.035em}
+  .prayer-legal .summary-link{min-height:44px;display:inline-flex;align-items:center}
+  .prayer-legal .policy-layout{justify-content:center}
+  .prayer-legal .policy-section h3{margin:1.6rem 0 .6rem;color:var(--peach);font-weight:700;letter-spacing:-.015em}
+  .prayer-legal .toc-list li.is-active a{color:var(--signal);font-weight:700}
+  .prayer-legal .toc-list a{padding-block:13px}
+  .policy-date{font-size:.9rem;color:#cfc6db}
+  .prayer-intro{border:0;border-left:2px solid var(--signal);border-radius:0;padding:.25rem 0 .25rem clamp(1.1rem,3vw,1.7rem);background:none;font:400 clamp(1.19rem,2vw,1.37rem)/1.56 var(--reading-face);color:#f7edff}
+  .prayer-sections{gap:.25rem 1.25rem;margin:1.5rem 0 1rem;font-size:.935rem;line-height:1.55}
+  .prayer-document .policy-section{counter-increment:part}
+  .prayer-document .policy-section::before{content:counter(part,decimal-leading-zero);content:counter(part,decimal-leading-zero) / ""}
+  .prayer-document .policy-section::before,.prayer-legal .section-num{display:block;margin:0 0 .7rem;color:var(--signal);font:500 .8rem/1.1 ui-monospace,monospace;letter-spacing:.08em}
+  .prayer-document .policy-section h2,.prayer-legal .policy-section h2{font:400 clamp(1.75rem,3.2vw,2.28rem)/1.16 var(--reading-face);letter-spacing:-.035em;text-wrap:balance}
+  .prayer-document .policy-section :is(p,li),.prayer-legal .policy-section :is(p,li){line-height:1.78;font-size:clamp(1rem,1.36vw,1.075rem);text-wrap:pretty}
+  .prayer-document .policy-section strong{color:var(--paper)}
+  .prayer-document .policy-section:target,.prayer-legal .policy-section:target{border-color:#c1a3d8}
+  .prayer-document p[id],.prayer-legal .policy-section{scroll-margin-top:5.5rem}
+}
