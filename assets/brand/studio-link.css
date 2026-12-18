@@ -1,4 +1,5 @@
-footer a.studio-home {
+footer a.studio-home,
+.footer a.studio-home {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -6,7 +7,8 @@ footer a.studio-home {
   min-height: 44px;
   white-space: nowrap;
 }
-footer a.studio-home img {
+footer a.studio-home img,
+.footer a.studio-home img {
   display: block;
   flex: none;
   width: 28px;
