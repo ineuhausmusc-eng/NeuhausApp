@@ -47,9 +47,9 @@ body.nh{margin:0}
   -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)
 }
 .nh .wordmark{display:flex;align-items:center;justify-content:center;justify-self:start;width:86px;min-height:56px}
-.nh .wordmark img{width:100%}
+.nh .wordmark img{width:100%;height:auto}
 .nh .studio-signature{display:block;width:154px;margin-bottom:20px}
-.nh .studio-signature img{width:100%}
+.nh .studio-signature img{width:100%;height:auto}
 .nh .main-nav{display:flex;gap:3px;font-size:14px;font-weight:620;color:var(--muted)}
 .nh .main-nav a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 13px;border-radius:10px;transition:background-color .2s,color .2s}
 .nh .main-nav a:hover{background:#ffffff10;color:var(--text)}
